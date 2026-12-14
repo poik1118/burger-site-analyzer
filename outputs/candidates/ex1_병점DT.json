@@ -1,0 +1,298 @@
+{
+ "input": "위경도 37.20555, 127.037174 → 가장 가까운 상가 주소 경기도 화성시 병점구 경기대로 1004",
+ "lat": 37.20561463747908,
+ "lon": 127.03700851714953,
+ "gu": "병점구",
+ "dong": "병점1동",
+ "dong_method": "행정동 경계(2026-10)",
+ "address": "경기도 화성시 병점구 경기대로 1004",
+ "location_method": "도로명주소 위치정보요약DB(2026-11) 정확 일치 — 건물 출입구 좌표",
+ "parcel": {
+  "pnu": "4159510200103720001",
+  "address": "경기도 화성시 병점구 병점동 372-1",
+  "jimok": "대",
+  "area_m2": 1957.0,
+  "zone1": "제2종일반주거지역",
+  "zone2": "지정되지않음",
+  "landuse": "상업용",
+  "height": "평지",
+  "shape": "부정형",
+  "road_side": "광대로한면",
+  "price_won_m2": 2624000.0,
+  "in_gb": false,
+  "in_industrial": false,
+  "in_agri_promo": false,
+  "in_agri_protect": false,
+  "lat": 37.205520157213954,
+  "lon": 127.03716564063086
+ },
+ "parcel_method": "좌표가 들어 있는 필지",
+ "knockout": {
+  "status": "가능",
+  "dt_possible": true,
+  "checks": [
+   {
+    "item": "용도지역 제2종일반주거지역",
+    "result": "가능",
+    "basis": "국토계획법 시행령 별표 4~14·17, 화성시 도시계획 조례 (제2종 근린생활시설 허용)"
+   },
+   {
+    "item": "대지 면적",
+    "result": "1,957㎡ (592평)",
+    "basis": "DT 최소 300평(992㎡) 충족"
+   },
+   {
+    "item": "도로 접면",
+    "result": "광대로한면",
+    "basis": "DT 차량 진출입 가능(소로 이상)"
+   }
+  ]
+ },
+ "indicators": {
+  "pop_3km": {
+   "name": "3km 상권 인구",
+   "part": "trade",
+   "raw": 225438.0,
+   "unit": "명",
+   "score": 95.88,
+   "weight": 0.1841
+  },
+  "pop_1km": {
+   "name": "1km 근접 인구",
+   "part": "trade",
+   "raw": 53698.0,
+   "unit": "명",
+   "score": 99.24,
+   "weight": 0.1784
+  },
+  "emp_1km": {
+   "name": "1km 종사자(직장인)",
+   "part": "trade",
+   "raw": 15522.0,
+   "unit": "명",
+   "score": 98.08,
+   "weight": 0.3137
+  },
+  "pop_growth_3km": {
+   "name": "3km 인구 증가(2019→2024)",
+   "part": "trade",
+   "raw": 7049.0,
+   "unit": "명",
+   "score": 74.2,
+   "weight": 0.1198
+  },
+  "food_retail_500m": {
+   "name": "500m 음식·소매 점포 수",
+   "part": "trade",
+   "raw": 460.0,
+   "unit": "곳",
+   "score": 98.56,
+   "weight": 0.1316
+  },
+  "bus_500m": {
+   "name": "500m 버스정류장 수",
+   "part": "trade",
+   "raw": 32.0,
+   "unit": "곳",
+   "score": 99.83,
+   "weight": 0.0724
+  },
+  "road_side": {
+   "name": "도로 접면",
+   "part": "site",
+   "raw": "광대로한면",
+   "unit": "등급",
+   "score": 90.0,
+   "weight": 0.2826
+  },
+  "major_road_m": {
+   "name": "큰길까지 거리",
+   "part": "site",
+   "raw": 21.7,
+   "unit": "m",
+   "score": 95.06,
+   "weight": 0.2639
+  },
+  "lot_area_m2": {
+   "name": "대지 면적",
+   "part": "site",
+   "raw": 1957.0,
+   "unit": "㎡",
+   "score": 100.0,
+   "weight": 0.1466
+  },
+  "junction_m": {
+   "name": "큰길 교차로까지 거리",
+   "part": "site",
+   "raw": 607.2,
+   "unit": "m",
+   "score": 80.28,
+   "weight": 0.1231
+  },
+  "shape": {
+   "name": "땅 모양",
+   "part": "site",
+   "raw": "부정형",
+   "unit": "등급",
+   "score": 40.0,
+   "weight": 0.0988
+  },
+  "slope": {
+   "name": "경사",
+   "part": "site",
+   "raw": "평지",
+   "unit": "등급",
+   "score": 100.0,
+   "weight": 0.0849
+  }
+ },
+ "missing_indicators": [],
+ "trade_score": 95.21,
+ "site_score": 87.51,
+ "score": 91.8,
+ "percentile": 97.8,
+ "percentile_city": 99.9,
+ "percentile_basis": "영업 중 음식점 자리 5,000곳",
+ "level": "A",
+ "opinion": "기존 매장 자리 (적합도 출점 추천)",
+ "store_form": "DT(드라이브스루)형 가능",
+ "notes": [
+  "이 자리(50m 안)에 이미 맥도날드 화성병점DT점이 영업 중 — 신규 출점 대상이 아님. 그 매장은 자기잠식 계산에서 빼고 자리 자체의 적합도만 평가"
+ ],
+ "strengths": [
+  "500m 버스정류장 수 32곳 (지표 점수 100/100)",
+  "1km 근접 인구 53,698명 (지표 점수 99/100)",
+  "대지 면적 1,957㎡ (지표 점수 100/100)",
+  "경사 평지 (지표 점수 100/100)"
+ ],
+ "weaknesses": [],
+ "context": {
+  "nearest_mcdonalds": [
+   {
+    "name": "화성병점DT점",
+    "distance_m": 16,
+    "is_dt": true
+   },
+   {
+    "name": "동탄SK점",
+    "distance_m": 2683,
+    "is_dt": false
+   },
+   {
+    "name": "오산세교DT점",
+    "distance_m": 3436,
+    "is_dt": true
+   }
+  ],
+  "mcd_within_3km": 2,
+  "competitors": {
+   "1km": {
+    "기타 버거": 4,
+    "롯데리아": 2,
+    "프랭크버거": 2,
+    "노브랜드버거": 1,
+    "버거킹": 1,
+    "KFC": 1,
+    "맘스터치": 1
+   },
+   "3km": {
+    "롯데리아": 6,
+    "기타 버거": 6,
+    "맘스터치": 4,
+    "프랭크버거": 4,
+    "버거킹": 3,
+    "노브랜드버거": 1,
+    "KFC": 1
+   }
+  },
+  "traffic_nearest": {
+   "name": "병점사거리",
+   "distance_m": 305,
+   "vol_day": 22481,
+   "period": "2026-01-01~2026-07-31",
+   "days": 212
+  },
+  "households_1km": 23339,
+  "dong": {
+   "gu": "병점구",
+   "name": "병점1동",
+   "age_10_39_share": 0.4307,
+   "pop": 36731,
+   "as_of": "2026-11-30",
+   "flow": {
+    "per_hour_10_21": 8752,
+    "per_km2": 5806,
+    "rank_density": 2,
+    "of": 29,
+    "as_of": "2026-08"
+   }
+  },
+  "cannibal": {
+   "overlap": 0.03201962762289675,
+   "captured_pop": 62833.01856425473,
+   "caution": 0.1,
+   "warning": 0.213,
+   "calib_n": 35,
+   "existing_here": [
+    {
+     "name": "화성병점DT점",
+     "distance_m": 16
+    }
+   ]
+  }
+ },
+ "analogs": [
+  {
+   "name": "오산DT점",
+   "sgg": "오산시",
+   "is_dt": true,
+   "similarity_dist": 6.3,
+   "trade_score": 95.5
+  },
+  {
+   "name": "경희대국제캠퍼스점",
+   "sgg": "수원시 영통구",
+   "is_dt": false,
+   "similarity_dist": 9.0,
+   "trade_score": 94.3
+  },
+  {
+   "name": "수원화성DT점",
+   "sgg": "수원시 팔달구",
+   "is_dt": true,
+   "similarity_dist": 10.0,
+   "trade_score": 96.5
+  }
+ ],
+ "weights": {
+  "trade": {
+   "pop_3km": 0.1841,
+   "pop_1km": 0.1784,
+   "emp_1km": 0.3137,
+   "pop_growth_3km": 0.1198,
+   "food_retail_500m": 0.1316,
+   "bus_500m": 0.0724
+  },
+  "site": {
+   "road_side": 0.2826,
+   "major_road_m": 0.2639,
+   "lot_area_m2": 0.1466,
+   "junction_m": 0.1231,
+   "shape": 0.0988,
+   "slope": 0.0849
+  },
+  "top": {
+   "trade": 0.5575,
+   "site": 0.4425
+  }
+ },
+ "formula": "score = 0.5575×trade_score + 0.4425×site_score; trade_score = Σ w_i×s_i (상권 6개), site_score = Σ w_j×s_j / Σ w_j (결측 제외 부지 지표); s = 출점 가능 필지 20,000곳 대비 중간순위 백분위(연속), 거리 지표는 100-백분위, 범주·면적은 config 표; percentile(등급) = 영업 중 음식점 자리의 종합 점수 대비 중간순위 백분위, percentile_city = 출점 가능 필지 대비",
+ "reference": "화성시 필지 중 0단계(용도지역·개발제한·농업진흥)를 통과하고 건축 가능한 지목이며 토지특성 정보가 있는 필지에서 무작위 20,000곳(seed 42). 지표 백분위와 종합 점수 백분위의 분모.",
+ "grade_reference": "화성시에서 지금 영업 중인 일반·휴게음식점 자리(인허가 2026-12, 버거 프랜차이즈 제외, 같은 좌표 중복 제거)에서 무작위 최대 5,000곳(seed 42). 등급(A~D)의 분모 — '이미 음식점이 되는 자리' 가운데 몇 등인가. 출점 가능 필지 기준 백분위는 참고로 함께 표시.",
+ "input_point": {
+  "lat": 37.20555,
+  "lon": 127.037174,
+  "distance_m": 16,
+  "how": "가장 가까운 상가 주소(경기도 화성시 병점구 경기대로 1004)로 바꿔 분석"
+ }
+}

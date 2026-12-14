@@ -1,0 +1,20 @@
+# 비밀값 — 절대 커밋하지 않는다
+env.txt
+.env
+*.env
+
+# 원자료·가공본 (용량이 커서 저장소에 넣지 않음 — README 의 '데이터 다시 만들기' 참고)
+data/raw/
+data/processed/
+data/candidates.csv
+
+# 파이썬·노트북 캐시
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+
+# 실행 기록
+*.log
+.DS_Store

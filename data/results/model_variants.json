@@ -1,0 +1,260 @@
+{
+ "written_before_results": "2026-12-12 (아래 6개 조합의 결과를 계산하기 전에 적음)",
+ "rules": [
+  "C1 일관성: 그 안의 모든 응답자·합친 행렬 CR < 0.1",
+  "C2 구분력: 버거 프랜차이즈 자리 vs 영업 중 음식점 자리 AUROC가 S0L0보다 0.01 넘게 떨어지지 않음",
+  "C3 안정성: 30m 옮겼을 때 기본 등급이 바뀌는 비율이 S0L0보다 1%p 넘게 늘지 않음",
+  "C4 인구 중복: 인구 지표 3개의 점수 분산 몫이 S0L0 이하",
+  "C5 DT 근거: 종합 점수 안 3km 인구 가중치 ≥ 1km 종사자 가중치"
+ ],
+ "selection": "C1~C5를 모두 통과한 조합 중 C2가 가장 높은 것. C2 차이가 0.005 안이면 C3가 낮은 것, 그래도 같으면 단순한 것(묶음 수가 적고 대지 규칙 단계가 적은 것). 통과 조합이 없으면 S0L0 유지하고 한계로 기록.",
+ "chosen": "S0L0",
+ "rows": {
+  "S0L0": {
+   "variant": "S0",
+   "lot": "L0",
+   "label": "S0 현행 3묶음",
+   "max_cr": 0.016,
+   "C2_auc_franchise_vs_restaurants": 0.837,
+   "auc_mcd_vs_restaurants": 0.958,
+   "C3_grade_change_30m": 0.158,
+   "C4_pop_variance_share": 0.375,
+   "w_pop_3km": 0.1026,
+   "w_emp_1km": 0.1749,
+   "top_weight": {
+    "key": "emp_1km",
+    "w": 0.1749
+   },
+   "franchise_grade_A": 0.592,
+   "weights_total": {
+    "pop_3km": 0.1026,
+    "pop_1km": 0.0995,
+    "emp_1km": 0.1749,
+    "pop_growth_3km": 0.0668,
+    "food_retail_500m": 0.0734,
+    "bus_500m": 0.0404,
+    "road_side": 0.1251,
+    "major_road_m": 0.1168,
+    "lot_area_m2": 0.0649,
+    "junction_m": 0.0545,
+    "shape": 0.0437,
+    "slope": 0.0376
+   },
+   "n_groups": 3,
+   "n_lot_steps": 3,
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": false
+   },
+   "pass": false
+  },
+  "S0L1": {
+   "variant": "S0",
+   "lot": "L1",
+   "label": "S0 현행 3묶음",
+   "max_cr": 0.016,
+   "C2_auc_franchise_vs_restaurants": 0.844,
+   "auc_mcd_vs_restaurants": 0.949,
+   "C3_grade_change_30m": 0.16,
+   "C4_pop_variance_share": 0.381,
+   "w_pop_3km": 0.1026,
+   "w_emp_1km": 0.1749,
+   "top_weight": {
+    "key": "emp_1km",
+    "w": 0.1749
+   },
+   "franchise_grade_A": 0.566,
+   "weights_total": {
+    "pop_3km": 0.1026,
+    "pop_1km": 0.0995,
+    "emp_1km": 0.1749,
+    "pop_growth_3km": 0.0668,
+    "food_retail_500m": 0.0734,
+    "bus_500m": 0.0404,
+    "road_side": 0.1251,
+    "major_road_m": 0.1168,
+    "lot_area_m2": 0.0649,
+    "junction_m": 0.0545,
+    "shape": 0.0437,
+    "slope": 0.0376
+   },
+   "n_groups": 3,
+   "n_lot_steps": 4,
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": false,
+    "C5": false
+   },
+   "pass": false
+  },
+  "S1L0": {
+   "variant": "S1",
+   "lot": "L0",
+   "label": "2묶음: 거주 수요 vs 주간 활동·집객",
+   "max_cr": 0.0462,
+   "C2_auc_franchise_vs_restaurants": 0.839,
+   "auc_mcd_vs_restaurants": 0.956,
+   "C3_grade_change_30m": 0.156,
+   "C4_pop_variance_share": 0.485,
+   "w_pop_3km": 0.1306,
+   "w_emp_1km": 0.1034,
+   "top_weight": {
+    "key": "pop_3km",
+    "w": 0.1306
+   },
+   "franchise_grade_A": 0.592,
+   "weights_total": {
+    "pop_3km": 0.1306,
+    "pop_1km": 0.1265,
+    "emp_1km": 0.1034,
+    "pop_growth_3km": 0.085,
+    "food_retail_500m": 0.0703,
+    "bus_500m": 0.0418,
+    "road_side": 0.1251,
+    "major_road_m": 0.1168,
+    "lot_area_m2": 0.0649,
+    "junction_m": 0.0545,
+    "shape": 0.0437,
+    "slope": 0.0376
+   },
+   "n_groups": 2,
+   "n_lot_steps": 3,
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": false,
+    "C5": true
+   },
+   "pass": false
+  },
+  "S1L1": {
+   "variant": "S1",
+   "lot": "L1",
+   "label": "2묶음: 거주 수요 vs 주간 활동·집객",
+   "max_cr": 0.0462,
+   "C2_auc_franchise_vs_restaurants": 0.847,
+   "auc_mcd_vs_restaurants": 0.948,
+   "C3_grade_change_30m": 0.158,
+   "C4_pop_variance_share": 0.493,
+   "w_pop_3km": 0.1306,
+   "w_emp_1km": 0.1034,
+   "top_weight": {
+    "key": "pop_3km",
+    "w": 0.1306
+   },
+   "franchise_grade_A": 0.566,
+   "weights_total": {
+    "pop_3km": 0.1306,
+    "pop_1km": 0.1265,
+    "emp_1km": 0.1034,
+    "pop_growth_3km": 0.085,
+    "food_retail_500m": 0.0703,
+    "bus_500m": 0.0418,
+    "road_side": 0.1251,
+    "major_road_m": 0.1168,
+    "lot_area_m2": 0.0649,
+    "junction_m": 0.0545,
+    "shape": 0.0437,
+    "slope": 0.0376
+   },
+   "n_groups": 2,
+   "n_lot_steps": 4,
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": false,
+    "C5": true
+   },
+   "pass": false
+  },
+  "S2L0": {
+   "variant": "S2",
+   "lot": "L0",
+   "label": "3묶음 유지 + 거주 수요 판단 상향",
+   "max_cr": 0.016,
+   "C2_auc_franchise_vs_restaurants": 0.837,
+   "auc_mcd_vs_restaurants": 0.956,
+   "C3_grade_change_30m": 0.156,
+   "C4_pop_variance_share": 0.448,
+   "w_pop_3km": 0.122,
+   "w_emp_1km": 0.1441,
+   "top_weight": {
+    "key": "emp_1km",
+    "w": 0.1441
+   },
+   "franchise_grade_A": 0.592,
+   "weights_total": {
+    "pop_3km": 0.122,
+    "pop_1km": 0.1182,
+    "emp_1km": 0.1441,
+    "pop_growth_3km": 0.0794,
+    "food_retail_500m": 0.0605,
+    "bus_500m": 0.0333,
+    "road_side": 0.1251,
+    "major_road_m": 0.1168,
+    "lot_area_m2": 0.0649,
+    "junction_m": 0.0545,
+    "shape": 0.0437,
+    "slope": 0.0376
+   },
+   "n_groups": 3,
+   "n_lot_steps": 3,
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": false,
+    "C5": false
+   },
+   "pass": false
+  },
+  "S2L1": {
+   "variant": "S2",
+   "lot": "L1",
+   "label": "3묶음 유지 + 거주 수요 판단 상향",
+   "max_cr": 0.016,
+   "C2_auc_franchise_vs_restaurants": 0.844,
+   "auc_mcd_vs_restaurants": 0.948,
+   "C3_grade_change_30m": 0.167,
+   "C4_pop_variance_share": 0.456,
+   "w_pop_3km": 0.122,
+   "w_emp_1km": 0.1441,
+   "top_weight": {
+    "key": "emp_1km",
+    "w": 0.1441
+   },
+   "franchise_grade_A": 0.566,
+   "weights_total": {
+    "pop_3km": 0.122,
+    "pop_1km": 0.1182,
+    "emp_1km": 0.1441,
+    "pop_growth_3km": 0.0794,
+    "food_retail_500m": 0.0605,
+    "bus_500m": 0.0333,
+    "road_side": 0.1251,
+    "major_road_m": 0.1168,
+    "lot_area_m2": 0.0649,
+    "junction_m": 0.0545,
+    "shape": 0.0437,
+    "slope": 0.0376
+   },
+   "n_groups": 3,
+   "n_lot_steps": 4,
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": false,
+    "C5": false
+   },
+   "pass": false
+  }
+ }
+}

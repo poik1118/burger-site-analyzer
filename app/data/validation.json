@@ -1,0 +1,569 @@
+{
+ "version": "2026-12-14",
+ "v0": {
+  "rows": [
+   [
+    "화성시 점포 좌표가 화성시 경계 안인가",
+    "46,026곳 중 100.00%"
+   ],
+   [
+    "점포 도로명주소 → 위경도",
+    "고유 주소 15,002개 중 99.98% 변환 (근사 52개) · 점포 좌표와의 거리 중앙값 7m, 90% 28m"
+   ],
+   [
+    "점포 지번주소 → 위경도",
+    "고유 주소 14,829개 중 99.87% 변환 (근사 0개) · 점포 좌표와의 거리 중앙값 6m, 90% 26m"
+   ],
+   [
+    "도로명주소 + '1층' + 상호명 (표본 2,000)",
+    "99.55% 변환"
+   ],
+   [
+    "화성 맥도날드 5곳 좌표 — 상가정보·주소DB·인허가 세 자료",
+    "서로 3~23m 안, 각자 맞는 필지 안 (2026-12-08 수작업 대조)"
+   ],
+   [
+    "서비스 자료 재현 (04_build_app_data.py --check)",
+    "원자료에서 다시 만든 14개 파일이 app/data 와 내용이 모두 같음"
+   ]
+  ]
+ },
+ "v1": {
+  "n_ref": 20000,
+  "n_mcd": 5,
+  "n_franchise": 76,
+  "n_all_burger": 106,
+  "mcd": {
+   "auc_total": 0.997,
+   "p_total": 1.0650780975677719e-11,
+   "auc_trade": 0.962,
+   "auc_site": 0.996,
+   "mean_pct": 95.8,
+   "median_pct": 96.3,
+   "share_top30": 1.0,
+   "share_top10": 1.0,
+   "mean_pct_city": 99.7,
+   "grade_share_A": 1.0,
+   "grade_share_AB": 1.0
+  },
+  "franchise": {
+   "auc_total": 0.971,
+   "p_total": 4.311031155826243e-46,
+   "auc_trade": 0.941,
+   "auc_site": 0.966,
+   "mean_pct": 83.7,
+   "median_pct": 92.5,
+   "share_top30": 0.987,
+   "share_top10": 0.934,
+   "mean_pct_city": 97.1,
+   "grade_share_A": 0.592,
+   "grade_share_AB": 0.816
+  },
+  "all_burger": {
+   "auc_total": 0.972,
+   "p_total": 1.9569713297421765e-63,
+   "auc_trade": 0.946,
+   "auc_site": 0.953,
+   "mean_pct": 82.2,
+   "median_pct": 91.0,
+   "share_top30": 0.991,
+   "share_top10": 0.943,
+   "mean_pct_city": 97.2,
+   "grade_share_A": 0.547,
+   "grade_share_AB": 0.783
+  },
+  "mcd_detail": [
+   {
+    "name": "한국맥도날드화성병점DT점",
+    "address": "경기도 화성시 병점구 경기대로 1004",
+    "score": 91.6,
+    "pct": 97.7,
+    "trade": 95.2,
+    "site": 87.0
+   },
+   {
+    "name": "한국맥도날드동탄SK점",
+    "address": "경기도 화성시 동탄구 효행로 1260",
+    "score": 92.7,
+    "pct": 98.3,
+    "trade": 95.1,
+    "site": 89.7
+   },
+   {
+    "name": "한국맥도날드DT점",
+    "address": "경기도 화성시 효행구 효행로 269",
+    "score": 89.8,
+    "pct": 95.8,
+    "trade": 92.5,
+    "site": 86.4
+   },
+   {
+    "name": "한국맥도날드동탄2DT점",
+    "address": "경기도 화성시 동탄구 동탄순환대로 754-9",
+    "score": 90.4,
+    "pct": 96.3,
+    "trade": 96.3,
+    "site": 83.0
+   },
+   {
+    "name": "한국맥도날드화성향남DT점",
+    "address": "경기도 화성시 만세구 향남읍 행정남로 120",
+    "score": 86.7,
+    "pct": 90.7,
+    "trade": 86.8,
+    "site": 86.7
+   }
+  ],
+  "by_brand": [
+   {
+    "brand": "기타 버거",
+    "n": 30,
+    "mean_pct": 78.2
+   },
+   {
+    "brand": "노브랜드버거",
+    "n": 6,
+    "mean_pct": 89.6
+   },
+   {
+    "brand": "롯데리아",
+    "n": 24,
+    "mean_pct": 78.5
+   },
+   {
+    "brand": "맘스터치",
+    "n": 20,
+    "mean_pct": 81.2
+   },
+   {
+    "brand": "맥도날드",
+    "n": 5,
+    "mean_pct": 95.8
+   },
+   {
+    "brand": "버거킹",
+    "n": 10,
+    "mean_pct": 89.0
+   },
+   {
+    "brand": "프랭크버거",
+    "n": 11,
+    "mean_pct": 86.3
+   }
+  ]
+ },
+ "v1b": {
+  "n_background": 5000,
+  "background_mean_pct": 50.0,
+  "franchise": {
+   "auc_total": 0.837,
+   "p": 2.5779391574219972e-24,
+   "auc_trade": 0.706,
+   "auc_site": 0.832
+  },
+  "mcd": {
+   "auc_total": 0.958,
+   "p": 3.6768052015402315e-06,
+   "auc_trade": 0.722,
+   "auc_site": 0.963
+  }
+ },
+ "v2": {
+  "n_mcd": 28,
+  "n_background": 3000,
+  "auc_trade": 0.829,
+  "p": 9.728652783843058e-10,
+  "mcd_mean": 91.2,
+  "background_mean": 60.5,
+  "mcd_share_above_bg_p70": 0.893,
+  "auc_dt_only": 0.812,
+  "n_dt": 21
+ },
+ "v4": [
+  {
+   "name": "한국맥도날드(유) 동탄2DT점",
+   "status": "영업/정상",
+   "open": "2024-12-06",
+   "close": NaN,
+   "address": "경기도 화성시 동탄구 동탄순환대로 754-9, 맥도날드 동탄2DT 1층, 2층 (영천동)",
+   "score": 90.6,
+   "pct": 96.6,
+   "trade": 96.3,
+   "site": 83.4,
+   "nearest_other_mcd_m": 4165,
+   "road_side": "광대소각"
+  },
+  {
+   "name": "한국맥도날드(유)화성향남DT점",
+   "status": "영업/정상",
+   "open": "2016-08-08",
+   "close": NaN,
+   "address": "경기도 화성시 만세구 향남읍 행정남로 120",
+   "score": 86.5,
+   "pct": 90.2,
+   "trade": 86.5,
+   "site": 86.5,
+   "nearest_other_mcd_m": 12309,
+   "road_side": "광대로한면"
+  },
+  {
+   "name": "한국맥도날드(유) 화성봉담DT점",
+   "status": "영업/정상",
+   "open": "2015-07-20",
+   "close": NaN,
+   "address": "경기도 화성시 효행구 효행로 269 (기안동)",
+   "score": 89.2,
+   "pct": 95.2,
+   "trade": 92.5,
+   "site": 85.1,
+   "nearest_other_mcd_m": 4522,
+   "road_side": "중로한면"
+  },
+  {
+   "name": "한국맥도날드(유) 화성병점DT점",
+   "status": "영업/정상",
+   "open": "2013-10-15",
+   "close": NaN,
+   "address": "경기도 화성시 병점구 경기대로 1004, 1,2층 (병점동)",
+   "score": 91.6,
+   "pct": 97.7,
+   "trade": 95.2,
+   "site": 87.1,
+   "nearest_other_mcd_m": 2677,
+   "road_side": "광대로한면"
+  },
+  {
+   "name": "한국맥도날드(유) 동탄나루점",
+   "status": "폐업",
+   "open": "2012-12-05",
+   "close": "2018-03-21",
+   "address": "경기도 화성시 동탄구 동탄솔빛로 68 (반송동, 계림빌딩 101호,201호)",
+   "score": 82.4,
+   "pct": 79.5,
+   "trade": 95.9,
+   "site": 65.3,
+   "nearest_other_mcd_m": 2437,
+   "road_side": "광대소각"
+  },
+  {
+   "name": "한국맥도날드(유) 동탄SK점",
+   "status": "영업/정상",
+   "open": "2010-08-09",
+   "close": NaN,
+   "address": "경기도 화성시 동탄구 효행로 1260 (능동, 1051-1번지)",
+   "score": 92.9,
+   "pct": 98.4,
+   "trade": 95.4,
+   "site": 89.8,
+   "nearest_other_mcd_m": 2665,
+   "road_side": "중로각지"
+  }
+ ],
+ "v5": {
+  "weights_pm20": {
+   "spearman_min": 0.997,
+   "spearman_mean": 0.999,
+   "top10_overlap_mean": 0.977,
+   "top10_overlap_min": 0.958,
+   "mcd_mean_pct_range": [
+    99.6,
+    99.7
+   ]
+  },
+  "top_split": [
+   {
+    "trade_weight": 0.3,
+    "spearman": 0.948,
+    "top10_overlap": 0.786,
+    "mcd_mean_pct": 99.7
+   },
+   {
+    "trade_weight": 0.4,
+    "spearman": 0.982,
+    "top10_overlap": 0.886,
+    "mcd_mean_pct": 99.7
+   },
+   {
+    "trade_weight": 0.5,
+    "spearman": 0.998,
+    "top10_overlap": 0.961,
+    "mcd_mean_pct": 99.7
+   },
+   {
+    "trade_weight": 0.6,
+    "spearman": 0.999,
+    "top10_overlap": 0.977,
+    "mcd_mean_pct": 99.6
+   },
+   {
+    "trade_weight": 0.7,
+    "spearman": 0.99,
+    "top10_overlap": 0.931,
+    "mcd_mean_pct": 99.5
+   }
+  ],
+  "equal_weights": {
+   "spearman": 0.983,
+   "top10_overlap": 0.933
+  },
+  "radius": [
+   {
+    "r_near_m": 500,
+    "r_wide_m": 2000,
+    "spearman": 0.962
+   },
+   {
+    "r_near_m": 1500,
+    "r_wide_m": 5000,
+    "spearman": 0.968
+   },
+   {
+    "r_near_m": 500,
+    "r_wide_m": 3000,
+    "spearman": 0.968
+   },
+   {
+    "r_near_m": 1000,
+    "r_wide_m": 5000,
+    "spearman": 0.987
+   }
+  ]
+ },
+ "v6": {
+  "coef_std": {
+   "pop_3km": -1.476,
+   "pop_1km": 2.929,
+   "emp_1km": -1.659,
+   "pop_growth_3km": 0.989,
+   "food_retail_500m": 2.2,
+   "bus_500m": 1.235,
+   "road_side": 2.175,
+   "major_road_m": -0.163,
+   "lot_area_m2": 0.546,
+   "junction_m": 0.337,
+   "shape": -0.35,
+   "slope": 2.877
+  },
+  "logistic_weight_pos": {
+   "pop_3km": 0.0,
+   "pop_1km": 0.22,
+   "emp_1km": 0.0,
+   "pop_growth_3km": 0.074,
+   "food_retail_500m": 0.166,
+   "bus_500m": 0.093,
+   "road_side": 0.164,
+   "major_road_m": 0.0,
+   "lot_area_m2": 0.041,
+   "junction_m": 0.025,
+   "shape": 0.0,
+   "slope": 0.216
+  },
+  "ahp_weight": {
+   "pop_3km": 0.103,
+   "pop_1km": 0.099,
+   "emp_1km": 0.175,
+   "pop_growth_3km": 0.067,
+   "food_retail_500m": 0.073,
+   "bus_500m": 0.04,
+   "road_side": 0.125,
+   "major_road_m": 0.117,
+   "lot_area_m2": 0.065,
+   "junction_m": 0.054,
+   "shape": 0.044,
+   "slope": 0.038
+  },
+  "spearman_ahp_vs_logistic": -0.308,
+  "negative_coef": [
+   "pop_3km",
+   "emp_1km",
+   "major_road_m",
+   "shape"
+  ],
+  "spatial_cv_by_gu": {
+   "동탄구": {
+    "auc_logistic": 0.942,
+    "auc_ahp": 0.891,
+    "n_pos": 33
+   },
+   "만세구": {
+    "auc_logistic": 0.985,
+    "auc_ahp": 0.984,
+    "n_pos": 19
+   },
+   "병점구": {
+    "auc_logistic": 0.954,
+    "auc_ahp": 0.942,
+    "n_pos": 13
+   },
+   "효행구": {
+    "auc_logistic": 0.975,
+    "auc_ahp": 0.911,
+    "n_pos": 11
+   }
+  }
+ },
+ "v7": {
+  "franchise": {
+   "n": 76,
+   "A": 31,
+   "B": 31,
+   "C": 9,
+   "D": 4,
+   "X": 1,
+   "-": 0
+  },
+  "mcd": {
+   "n": 5,
+   "A": 5,
+   "B": 0,
+   "C": 0,
+   "D": 0,
+   "X": 0,
+   "-": 0
+  },
+  "restaurants": {
+   "n": 400,
+   "A": 18,
+   "B": 87,
+   "C": 138,
+   "D": 146,
+   "X": 11,
+   "-": 0
+  },
+  "parcels": {
+   "n": 400,
+   "A": 5,
+   "B": 14,
+   "C": 24,
+   "D": 356,
+   "X": 1,
+   "-": 0
+  }
+ },
+ "v8": {
+  "n": 35,
+  "caution": 0.1,
+  "warning": 0.213,
+  "caution_pct": 50,
+  "warning_pct": 90,
+  "served_radius_m": 1000,
+  "radius_m": 3000,
+  "share_ge_warning_existing": 0.114,
+  "median_nn_m": 2498
+ },
+ "v3": {
+  "fastfood": {
+   "n": 150,
+   "n_closed_3y": 45,
+   "auc_survive_total": 0.571,
+   "p_total": 0.08442102126542511,
+   "auc_survive_trade": 0.591,
+   "auc_survive_site": 0.535,
+   "closed_rate_by_quintile": [
+    0.267,
+    0.433,
+    0.4,
+    0.133,
+    0.267
+   ]
+  },
+  "all_restaurants": {
+   "n": 15660,
+   "n_closed_3y": 5581,
+   "auc_survive_total": 0.463,
+   "p_total": 0.9999999999999959,
+   "auc_survive_trade": 0.454,
+   "auc_survive_site": 0.48,
+   "closed_rate_by_quintile": [
+    0.298,
+    0.355,
+    0.367,
+    0.368,
+    0.394
+   ]
+  }
+ },
+ "v9": {
+  "n_burger": 106,
+  "n_restaurants": 5000,
+  "colocation": {
+   "500m": {
+    "burger_mean": 2.09,
+    "restaurant_same_decile_mean": 2.23,
+    "burger_share_zero": 0.17
+   },
+   "1000m": {
+    "burger_mean": 4.18,
+    "restaurant_same_decile_mean": 5.11,
+    "burger_share_zero": 0.113
+   }
+  },
+  "mcd_nearest_burger_m_median": 263,
+  "mcd_share_burger_within_300m": 0.63,
+  "survival": {
+   "n": 233,
+   "n_closed_3y": 74,
+   "odds_ratio_per_competitor": 1.054,
+   "or_95ci": [
+    0.952,
+    1.167
+   ],
+   "p": 0.309,
+   "closed_rate_by_comp": {
+    "0곳": {
+     "n": 23,
+     "rate": 0.348
+    },
+    "1~2곳": {
+     "n": 33,
+     "rate": 0.333
+    },
+    "3~5곳": {
+     "n": 85,
+     "rate": 0.306
+    },
+    "6곳 이상": {
+     "n": 92,
+     "rate": 0.315
+    }
+   }
+  },
+  "penalty_test": [
+   {
+    "k": 0,
+    "auc_burger_vs_restaurants": 0.822,
+    "auc_survival_burger": 0.563
+   },
+   {
+    "k": 0.5,
+    "auc_burger_vs_restaurants": 0.828,
+    "auc_survival_burger": 0.568
+   },
+   {
+    "k": 1,
+    "auc_burger_vs_restaurants": 0.827,
+    "auc_survival_burger": 0.573
+   },
+   {
+    "k": 2,
+    "auc_burger_vs_restaurants": 0.807,
+    "auc_survival_burger": 0.578
+   },
+   {
+    "k": 3,
+    "auc_burger_vs_restaurants": 0.775,
+    "auc_survival_burger": 0.572
+   }
+  ],
+  "penalty_k1_delta_95ci": {
+   "burger_vs_restaurants": [
+    -0.009,
+    0.021
+   ],
+   "survival_burger": [
+    -0.024,
+    0.043
+   ]
+  }
+ }
+}

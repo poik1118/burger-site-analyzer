@@ -1,0 +1,165 @@
+{
+ "consistency": {
+  "P1": {
+   "trade_groups": 0.0079,
+   "resident": -0.0,
+   "site": 0.0088
+  },
+  "P2": {
+   "trade_groups": -0.0,
+   "resident": -0.0,
+   "site": 0.0088
+  },
+  "P3": {
+   "trade_groups": -0.0,
+   "resident": 0.0079,
+   "site": 0.016
+  },
+  "agg": {
+   "trade_groups": 0.0009,
+   "resident": 0.0009,
+   "site": 0.0035
+  }
+ },
+ "criteria": {
+  "C1": true,
+  "C2": true,
+  "C3": true,
+  "C4": true
+ },
+ "adopt": true,
+ "schemes": {
+  "검토 전": {
+   "weights_total": {
+    "pop_3km": 0.1272,
+    "pop_1km": 0.0801,
+    "emp_1km": 0.0801,
+    "pop_growth_3km": 0.1272,
+    "food_retail_500m": 0.0531,
+    "bus_500m": 0.0322,
+    "road_side": 0.1466,
+    "major_road_m": 0.1309,
+    "lot_area_m2": 0.0873,
+    "junction_m": 0.0604,
+    "shape": 0.0396,
+    "slope": 0.0352
+   },
+   "top": {
+    "trade": 0.5,
+    "site": 0.5
+   },
+   "pop_weight_share": 0.334,
+   "C2_auc_franchise_vs_restaurants": 0.84,
+   "auc_mcd_vs_restaurants": 0.958,
+   "C3_grade_change_30m": 0.178,
+   "C4_pop_variance_share": 0.473,
+   "variance_share": {
+    "pop_3km": 0.192,
+    "pop_1km": 0.113,
+    "emp_1km": 0.103,
+    "pop_growth_3km": 0.168,
+    "food_retail_500m": 0.047,
+    "bus_500m": 0.032,
+    "road_side": 0.141,
+    "major_road_m": 0.076,
+    "lot_area_m2": 0.048,
+    "junction_m": 0.057,
+    "shape": 0.018,
+    "slope": 0.007
+   },
+   "franchise_grade_A": 0.592,
+   "franchise_grade_AB": 0.816,
+   "mcd_mean_pct": 95.8,
+   "spearman_vs_current": 1.0,
+   "restaurant_grade_same_as_current": 1.0
+  },
+  "새 안": {
+   "weights_total": {
+    "pop_3km": 0.1026,
+    "pop_1km": 0.0995,
+    "emp_1km": 0.1749,
+    "pop_growth_3km": 0.0668,
+    "food_retail_500m": 0.0734,
+    "bus_500m": 0.0404,
+    "road_side": 0.1251,
+    "major_road_m": 0.1168,
+    "lot_area_m2": 0.0649,
+    "junction_m": 0.0545,
+    "shape": 0.0437,
+    "slope": 0.0376
+   },
+   "top": {
+    "trade": 0.557,
+    "site": 0.443
+   },
+   "pop_weight_share": 0.269,
+   "C2_auc_franchise_vs_restaurants": 0.837,
+   "auc_mcd_vs_restaurants": 0.958,
+   "C3_grade_change_30m": 0.158,
+   "C4_pop_variance_share": 0.375,
+   "variance_share": {
+    "pop_3km": 0.151,
+    "pop_1km": 0.143,
+    "emp_1km": 0.242,
+    "pop_growth_3km": 0.081,
+    "food_retail_500m": 0.068,
+    "bus_500m": 0.041,
+    "road_side": 0.111,
+    "major_road_m": 0.062,
+    "lot_area_m2": 0.022,
+    "junction_m": 0.052,
+    "shape": 0.02,
+    "slope": 0.007
+   },
+   "franchise_grade_A": 0.592,
+   "franchise_grade_AB": 0.816,
+   "mcd_mean_pct": 95.8,
+   "spearman_vs_current": 0.986,
+   "restaurant_grade_same_as_current": 0.891
+  },
+  "참고: 로지스틱": {
+   "weights_total": {
+    "pop_3km": 0.0,
+    "pop_1km": 0.2202,
+    "emp_1km": 0.0,
+    "pop_growth_3km": 0.0741,
+    "food_retail_500m": 0.1662,
+    "bus_500m": 0.0931,
+    "road_side": 0.1642,
+    "major_road_m": 0.0,
+    "lot_area_m2": 0.041,
+    "junction_m": 0.025,
+    "shape": 0.0,
+    "slope": 0.2162
+   },
+   "top": {
+    "trade": 0.554,
+    "site": 0.446
+   },
+   "pop_weight_share": 0.294,
+   "C2_auc_franchise_vs_restaurants": 0.865,
+   "auc_mcd_vs_restaurants": 0.926,
+   "C3_grade_change_30m": 0.189,
+   "C4_pop_variance_share": 0.445,
+   "variance_share": {
+    "pop_3km": 0.0,
+    "pop_1km": 0.351,
+    "emp_1km": 0.0,
+    "pop_growth_3km": 0.094,
+    "food_retail_500m": 0.18,
+    "bus_500m": 0.114,
+    "road_side": 0.171,
+    "major_road_m": 0.0,
+    "lot_area_m2": 0.008,
+    "junction_m": 0.022,
+    "shape": 0.0,
+    "slope": 0.06
+   },
+   "franchise_grade_A": 0.645,
+   "franchise_grade_AB": 0.868,
+   "mcd_mean_pct": 92.6,
+   "spearman_vs_current": 0.925,
+   "restaurant_grade_same_as_current": 0.737
+  }
+ }
+}

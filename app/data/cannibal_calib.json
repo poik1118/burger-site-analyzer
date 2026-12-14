@@ -1,0 +1,151 @@
+{
+ "n": 35,
+ "caution_pct": 50,
+ "warning_pct": 90,
+ "caution": 0.1,
+ "warning": 0.213,
+ "served_radius_m": 1000,
+ "radius_m": 3000,
+ "stores": [
+  {
+   "name": "오산세교DT점",
+   "overlap": 0.013
+  },
+  {
+   "name": "용인유수지점",
+   "overlap": 0.185
+  },
+  {
+   "name": "평택안중DT점",
+   "overlap": 0.0
+  },
+  {
+   "name": "수원망포DT점",
+   "overlap": 0.145
+  },
+  {
+   "name": "안산선부역점",
+   "overlap": 0.016
+  },
+  {
+   "name": "용인중부DT점",
+   "overlap": 0.175
+  },
+  {
+   "name": "수원아주대점",
+   "overlap": 0.462
+  },
+  {
+   "name": "수원GS점",
+   "overlap": 0.187
+  },
+  {
+   "name": "화성병점DT점",
+   "overlap": 0.033
+  },
+  {
+   "name": "용인동백DT점",
+   "overlap": 0.0
+  },
+  {
+   "name": "평택GS점",
+   "overlap": 0.0
+  },
+  {
+   "name": "동탄SK점",
+   "overlap": 0.114
+  },
+  {
+   "name": "평택SKDT점",
+   "overlap": 0.0
+  },
+  {
+   "name": "용인보라DT점",
+   "overlap": 0.12
+  },
+  {
+   "name": "안산고잔DT점",
+   "overlap": 0.021
+  },
+  {
+   "name": "오산DT점",
+   "overlap": 0.0
+  },
+  {
+   "name": "송탄점",
+   "overlap": 0.215
+  },
+  {
+   "name": "화성봉담DT점",
+   "overlap": 0.0
+  },
+  {
+   "name": "안성공도DT점",
+   "overlap": 0.0
+  },
+  {
+   "name": "동탄2DT점",
+   "overlap": 0.0
+  },
+  {
+   "name": "용인수지DT점",
+   "overlap": 0.21
+  },
+  {
+   "name": "평택서정DT점",
+   "overlap": 0.1
+  },
+  {
+   "name": "용인마북DT점",
+   "overlap": 0.062
+  },
+  {
+   "name": "수원세류DT점",
+   "overlap": 0.184
+  },
+  {
+   "name": "수원탑동DT점",
+   "overlap": 0.016
+  },
+  {
+   "name": "수원정자DT점",
+   "overlap": 0.151
+  },
+  {
+   "name": "수원화성DT점",
+   "overlap": 0.289
+  },
+  {
+   "name": "수원성균관대점",
+   "overlap": 0.084
+  },
+  {
+   "name": "북수원DT점",
+   "overlap": 0.18
+  },
+  {
+   "name": "경희대국제캠퍼스점",
+   "overlap": 0.21
+  },
+  {
+   "name": "용인신갈DT점",
+   "overlap": 0.102
+  },
+  {
+   "name": "용인시청DT점",
+   "overlap": 0.0
+  },
+  {
+   "name": "동수원GS점",
+   "overlap": 0.174
+  },
+  {
+   "name": "수원인계DT점",
+   "overlap": 0.422
+  },
+  {
+   "name": "화성향남DT점",
+   "overlap": 0.0
+  }
+ ]
+}

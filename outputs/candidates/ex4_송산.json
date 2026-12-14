@@ -1,0 +1,284 @@
+{
+ "input": "위경도 37.2178, 126.7348 → 가장 가까운 상가 주소 경기도 화성시 만세구 송산면 삼일공원로 43-8",
+ "lat": 37.218018685745946,
+ "lon": 126.73399434450131,
+ "gu": "만세구",
+ "dong": "송산면",
+ "dong_method": "행정동 경계(2026-10)",
+ "address": "경기도 화성시 만세구 송산면 삼일공원로 43-8",
+ "location_method": "도로명주소 위치정보요약DB(2026-11) 정확 일치 — 건물 출입구 좌표",
+ "parcel": {
+  "pnu": "4159132023101770002",
+  "address": "경기도 화성시 만세구 송산면 삼존리 177-2",
+  "jimok": "대",
+  "area_m2": 825.0,
+  "zone1": "자연녹지지역",
+  "zone2": "지정되지않음",
+  "landuse": "주상용",
+  "height": "완경사",
+  "shape": "사다리형",
+  "road_side": "세로한면(가)",
+  "price_won_m2": 375200.0,
+  "in_gb": false,
+  "in_industrial": false,
+  "in_agri_promo": false,
+  "in_agri_protect": false,
+  "lat": 37.21793669103403,
+  "lon": 126.7340702421705
+ },
+ "parcel_method": "좌표가 들어 있는 필지",
+ "knockout": {
+  "status": "가능",
+  "dt_possible": false,
+  "checks": [
+   {
+    "item": "용도지역 자연녹지지역",
+    "result": "가능",
+    "basis": "국토계획법 시행령 별표 4~14·17, 화성시 도시계획 조례 (제2종 근린생활시설 허용)"
+   },
+   {
+    "item": "대지 면적",
+    "result": "825㎡ (250평)",
+    "basis": "300평 미만 → DT 불가, 인라인형만 검토 (한국맥도날드 공식 임차조건)"
+   },
+   {
+    "item": "도로 접면",
+    "result": "세로한면(가)",
+    "basis": "세로·맹지 → DT 차량 진출입 어려움"
+   }
+  ]
+ },
+ "indicators": {
+  "pop_3km": {
+   "name": "3km 상권 인구",
+   "part": "trade",
+   "raw": 10699.0,
+   "unit": "명",
+   "score": 40.13,
+   "weight": 0.1841
+  },
+  "pop_1km": {
+   "name": "1km 근접 인구",
+   "part": "trade",
+   "raw": 4785.0,
+   "unit": "명",
+   "score": 77.88,
+   "weight": 0.1784
+  },
+  "emp_1km": {
+   "name": "1km 종사자(직장인)",
+   "part": "trade",
+   "raw": 2177.0,
+   "unit": "명",
+   "score": 55.32,
+   "weight": 0.3137
+  },
+  "pop_growth_3km": {
+   "name": "3km 인구 증가(2019→2024)",
+   "part": "trade",
+   "raw": 288.0,
+   "unit": "명",
+   "score": 33.15,
+   "weight": 0.1198
+  },
+  "food_retail_500m": {
+   "name": "500m 음식·소매 점포 수",
+   "part": "trade",
+   "raw": 94.0,
+   "unit": "곳",
+   "score": 89.35,
+   "weight": 0.1316
+  },
+  "bus_500m": {
+   "name": "500m 버스정류장 수",
+   "part": "trade",
+   "raw": 4.0,
+   "unit": "곳",
+   "score": 48.35,
+   "weight": 0.0724
+  },
+  "road_side": {
+   "name": "도로 접면",
+   "part": "site",
+   "raw": "세로한면(가)",
+   "unit": "등급",
+   "score": 20.0,
+   "weight": 0.2826
+  },
+  "major_road_m": {
+   "name": "큰길까지 거리",
+   "part": "site",
+   "raw": 81.1,
+   "unit": "m",
+   "score": 81.36,
+   "weight": 0.2639
+  },
+  "lot_area_m2": {
+   "name": "대지 면적",
+   "part": "site",
+   "raw": 825.0,
+   "unit": "㎡",
+   "score": 0.0,
+   "weight": 0.1466
+  },
+  "junction_m": {
+   "name": "큰길 교차로까지 거리",
+   "part": "site",
+   "raw": 415.6,
+   "unit": "m",
+   "score": 88.77,
+   "weight": 0.1231
+  },
+  "shape": {
+   "name": "땅 모양",
+   "part": "site",
+   "raw": "사다리형",
+   "unit": "등급",
+   "score": 70.0,
+   "weight": 0.0988
+  },
+  "slope": {
+   "name": "경사",
+   "part": "site",
+   "raw": "완경사",
+   "unit": "등급",
+   "score": 70.0,
+   "weight": 0.0849
+  }
+ },
+ "missing_indicators": [],
+ "trade_score": 57.87,
+ "site_score": 50.91,
+ "score": 54.79,
+ "percentile": 18.7,
+ "percentile_city": 70.0,
+ "percentile_basis": "영업 중 음식점 자리 5,000곳",
+ "level": "D",
+ "opinion": "비추천",
+ "store_form": "인라인형만 검토 (DT 조건 미달, 근거리 수요·집객은 상위권)",
+ "notes": [
+  "대지 300평 미만 또는 세로·맹지라 DT 불가 → 근거리 수요가 높아 인라인(건물 1층 80평 이상)형으로 검토"
+ ],
+ "strengths": [
+  "500m 음식·소매 점포 수 94곳 (지표 점수 89/100)",
+  "1km 근접 인구 4,785명 (지표 점수 78/100)",
+  "큰길 교차로까지 거리 416m (지표 점수 89/100)",
+  "큰길까지 거리 81m (지표 점수 81/100)"
+ ],
+ "weaknesses": [
+  "대지 면적 825㎡ (지표 점수 0/100)",
+  "도로 접면 세로한면(가) (지표 점수 20/100)"
+ ],
+ "context": {
+  "nearest_mcdonalds": [
+   {
+    "name": "안산고잔DT점",
+    "distance_m": 13458,
+    "is_dt": true
+   },
+   {
+    "name": "안산선부역점",
+    "distance_m": 14413,
+    "is_dt": false
+   },
+   {
+    "name": "화성향남DT점",
+    "distance_m": 19551,
+    "is_dt": true
+   }
+  ],
+  "mcd_within_3km": 0,
+  "competitors": {
+   "1km": {
+    "롯데리아": 1
+   },
+   "3km": {
+    "롯데리아": 1
+   }
+  },
+  "traffic_nearest": {
+   "name": "사강시내사거리",
+   "distance_m": 753,
+   "vol_day": 30804,
+   "period": "2026-01-01~2026-07-31",
+   "days": 212
+  },
+  "households_1km": 2010,
+  "dong": {
+   "gu": "만세구",
+   "name": "송산면",
+   "age_10_39_share": 0.2006,
+   "pop": 10117,
+   "as_of": "2026-11-30",
+   "flow": {
+    "per_hour_10_21": 3657,
+    "per_km2": 63,
+    "rank_density": 29,
+    "of": 29,
+    "as_of": "2026-08"
+   }
+  },
+  "cannibal": {
+   "overlap": 0.0,
+   "captured_pop": 7832.515232225324,
+   "caution": 0.1,
+   "warning": 0.213,
+   "calib_n": 35,
+   "existing_here": []
+  }
+ },
+ "analogs": [
+  {
+   "name": "평택안중DT점",
+   "sgg": "평택시",
+   "is_dt": true,
+   "similarity_dist": 57.7,
+   "trade_score": 65.9
+  },
+  {
+   "name": "안성공도DT점",
+   "sgg": "안성시",
+   "is_dt": true,
+   "similarity_dist": 64.9,
+   "trade_score": 75.6
+  },
+  {
+   "name": "화성향남DT점",
+   "sgg": "화성시 만세구",
+   "is_dt": true,
+   "similarity_dist": 79.3,
+   "trade_score": 86.8
+  }
+ ],
+ "weights": {
+  "trade": {
+   "pop_3km": 0.1841,
+   "pop_1km": 0.1784,
+   "emp_1km": 0.3137,
+   "pop_growth_3km": 0.1198,
+   "food_retail_500m": 0.1316,
+   "bus_500m": 0.0724
+  },
+  "site": {
+   "road_side": 0.2826,
+   "major_road_m": 0.2639,
+   "lot_area_m2": 0.1466,
+   "junction_m": 0.1231,
+   "shape": 0.0988,
+   "slope": 0.0849
+  },
+  "top": {
+   "trade": 0.5575,
+   "site": 0.4425
+  }
+ },
+ "formula": "score = 0.5575×trade_score + 0.4425×site_score; trade_score = Σ w_i×s_i (상권 6개), site_score = Σ w_j×s_j / Σ w_j (결측 제외 부지 지표); s = 출점 가능 필지 20,000곳 대비 중간순위 백분위(연속), 거리 지표는 100-백분위, 범주·면적은 config 표; percentile(등급) = 영업 중 음식점 자리의 종합 점수 대비 중간순위 백분위, percentile_city = 출점 가능 필지 대비",
+ "reference": "화성시 필지 중 0단계(용도지역·개발제한·농업진흥)를 통과하고 건축 가능한 지목이며 토지특성 정보가 있는 필지에서 무작위 20,000곳(seed 42). 지표 백분위와 종합 점수 백분위의 분모.",
+ "grade_reference": "화성시에서 지금 영업 중인 일반·휴게음식점 자리(인허가 2026-12, 버거 프랜차이즈 제외, 같은 좌표 중복 제거)에서 무작위 최대 5,000곳(seed 42). 등급(A~D)의 분모 — '이미 음식점이 되는 자리' 가운데 몇 등인가. 출점 가능 필지 기준 백분위는 참고로 함께 표시.",
+ "input_point": {
+  "lat": 37.2178,
+  "lon": 126.7348,
+  "distance_m": 75,
+  "how": "가장 가까운 상가 주소(경기도 화성시 만세구 송산면 삼일공원로 43-8)로 바꿔 분석"
+ }
+}

@@ -1,0 +1,281 @@
+{
+ "input": "주소 경기도 화성시 만세구 남양읍 남양시장로 30",
+ "lat": 37.20844503819282,
+ "lon": 126.8126414990988,
+ "gu": "만세구",
+ "dong": "남양읍",
+ "dong_method": "행정동 경계(2026-10)",
+ "address": "경기도 화성시 만세구 남양읍 남양시장로 30",
+ "location_method": "도로명주소 위치정보요약DB(2026-11) 정확 일치 — 건물 출입구 좌표",
+ "parcel": {
+  "pnu": "4159125621105650002",
+  "address": "경기도 화성시 만세구 남양읍 남양리 565-2",
+  "jimok": "대",
+  "area_m2": 297.0,
+  "zone1": "제2종일반주거지역",
+  "zone2": "지정되지않음",
+  "landuse": "주상용",
+  "height": "평지",
+  "shape": "사다리형",
+  "road_side": "소로각지",
+  "price_won_m2": 1214000.0,
+  "in_gb": false,
+  "in_industrial": false,
+  "in_agri_promo": false,
+  "in_agri_protect": false,
+  "lat": 37.20842942376771,
+  "lon": 126.8126461387231
+ },
+ "parcel_method": "좌표가 들어 있는 필지",
+ "knockout": {
+  "status": "가능",
+  "dt_possible": false,
+  "checks": [
+   {
+    "item": "용도지역 제2종일반주거지역",
+    "result": "가능",
+    "basis": "국토계획법 시행령 별표 4~14·17, 화성시 도시계획 조례 (제2종 근린생활시설 허용)"
+   },
+   {
+    "item": "대지 면적",
+    "result": "297㎡ (90평)",
+    "basis": "300평 미만 → DT 불가, 인라인형만 검토 (한국맥도날드 공식 임차조건)"
+   },
+   {
+    "item": "도로 접면",
+    "result": "소로각지",
+    "basis": "DT 차량 진출입 가능(소로 이상)"
+   }
+  ]
+ },
+ "indicators": {
+  "pop_3km": {
+   "name": "3km 상권 인구",
+   "part": "trade",
+   "raw": 60506.0,
+   "unit": "명",
+   "score": 78.05,
+   "weight": 0.1841
+  },
+  "pop_1km": {
+   "name": "1km 근접 인구",
+   "part": "trade",
+   "raw": 9655.0,
+   "unit": "명",
+   "score": 84.74,
+   "weight": 0.1784
+  },
+  "emp_1km": {
+   "name": "1km 종사자(직장인)",
+   "part": "trade",
+   "raw": 3617.0,
+   "unit": "명",
+   "score": 76.69,
+   "weight": 0.3137
+  },
+  "pop_growth_3km": {
+   "name": "3km 인구 증가(2019→2024)",
+   "part": "trade",
+   "raw": 22220.0,
+   "unit": "명",
+   "score": 93.31,
+   "weight": 0.1198
+  },
+  "food_retail_500m": {
+   "name": "500m 음식·소매 점포 수",
+   "part": "trade",
+   "raw": 202.0,
+   "unit": "곳",
+   "score": 94.0,
+   "weight": 0.1316
+  },
+  "bus_500m": {
+   "name": "500m 버스정류장 수",
+   "part": "trade",
+   "raw": 4.0,
+   "unit": "곳",
+   "score": 48.35,
+   "weight": 0.0724
+  },
+  "road_side": {
+   "name": "도로 접면",
+   "part": "site",
+   "raw": "소로각지",
+   "unit": "등급",
+   "score": 60.0,
+   "weight": 0.2826
+  },
+  "major_road_m": {
+   "name": "큰길까지 거리",
+   "part": "site",
+   "raw": 164.7,
+   "unit": "m",
+   "score": 67.84,
+   "weight": 0.2639
+  },
+  "lot_area_m2": {
+   "name": "대지 면적",
+   "part": "site",
+   "raw": 297.0,
+   "unit": "㎡",
+   "score": 0.0,
+   "weight": 0.1466
+  },
+  "junction_m": {
+   "name": "큰길 교차로까지 거리",
+   "part": "site",
+   "raw": 603.1,
+   "unit": "m",
+   "score": 80.47,
+   "weight": 0.1231
+  },
+  "shape": {
+   "name": "땅 모양",
+   "part": "site",
+   "raw": "사다리형",
+   "unit": "등급",
+   "score": 70.0,
+   "weight": 0.0988
+  },
+  "slope": {
+   "name": "경사",
+   "part": "site",
+   "raw": "평지",
+   "unit": "등급",
+   "score": 100.0,
+   "weight": 0.0849
+  }
+ },
+ "missing_indicators": [],
+ "trade_score": 80.59,
+ "site_score": 60.18,
+ "score": 71.56,
+ "percentile": 40.7,
+ "percentile_city": 90.7,
+ "percentile_basis": "영업 중 음식점 자리 5,000곳",
+ "level": "C",
+ "opinion": "보류 (약점 보완 필요)",
+ "store_form": "인라인형만 검토 (DT 조건 미달, 근거리 수요·집객은 상위권)",
+ "notes": [
+  "대지 300평 미만 또는 세로·맹지라 DT 불가 → 근거리 수요가 높아 인라인(건물 1층 80평 이상)형으로 검토"
+ ],
+ "strengths": [
+  "500m 음식·소매 점포 수 202곳 (지표 점수 94/100)",
+  "3km 인구 증가(2019→2024) 22,220명 (지표 점수 93/100)",
+  "경사 평지 (지표 점수 100/100)",
+  "큰길 교차로까지 거리 603m (지표 점수 80/100)"
+ ],
+ "weaknesses": [
+  "대지 면적 297㎡ (지표 점수 0/100)"
+ ],
+ "context": {
+  "nearest_mcdonalds": [
+   {
+    "name": "안산고잔DT점",
+    "distance_m": 11673,
+    "is_dt": true
+   },
+   {
+    "name": "화성향남DT점",
+    "distance_m": 13449,
+    "is_dt": true
+   },
+   {
+    "name": "안산선부역점",
+    "distance_m": 13945,
+    "is_dt": false
+   }
+  ],
+  "mcd_within_3km": 0,
+  "competitors": {
+   "1km": {
+    "롯데리아": 1,
+    "맘스터치": 1
+   },
+   "3km": {
+    "기타 버거": 2,
+    "롯데리아": 1,
+    "버거킹": 1,
+    "맘스터치": 1
+   }
+  },
+  "traffic_nearest": {
+   "name": "남양교차로",
+   "distance_m": 536,
+   "vol_day": 27777,
+   "period": "2026-01-01~2026-07-31",
+   "days": 212
+  },
+  "households_1km": 3381,
+  "dong": {
+   "gu": "만세구",
+   "name": "남양읍",
+   "age_10_39_share": 0.3672,
+   "pop": 60631,
+   "as_of": "2026-11-30",
+   "flow": {
+    "per_hour_10_21": 21517,
+    "per_km2": 317,
+    "rank_density": 19,
+    "of": 29,
+    "as_of": "2026-08"
+   }
+  },
+  "cannibal": {
+   "overlap": 0.0,
+   "captured_pop": 34880.04816380699,
+   "caution": 0.1,
+   "warning": 0.213,
+   "calib_n": 35,
+   "existing_here": []
+  }
+ },
+ "analogs": [
+  {
+   "name": "동탄SK점",
+   "sgg": "화성시 동탄구",
+   "is_dt": false,
+   "similarity_dist": 46.7,
+   "trade_score": 95.1
+  },
+  {
+   "name": "오산세교DT점",
+   "sgg": "오산시",
+   "is_dt": true,
+   "similarity_dist": 47.2,
+   "trade_score": 89.9
+  },
+  {
+   "name": "화성향남DT점",
+   "sgg": "화성시 만세구",
+   "is_dt": true,
+   "similarity_dist": 47.8,
+   "trade_score": 86.8
+  }
+ ],
+ "weights": {
+  "trade": {
+   "pop_3km": 0.1841,
+   "pop_1km": 0.1784,
+   "emp_1km": 0.3137,
+   "pop_growth_3km": 0.1198,
+   "food_retail_500m": 0.1316,
+   "bus_500m": 0.0724
+  },
+  "site": {
+   "road_side": 0.2826,
+   "major_road_m": 0.2639,
+   "lot_area_m2": 0.1466,
+   "junction_m": 0.1231,
+   "shape": 0.0988,
+   "slope": 0.0849
+  },
+  "top": {
+   "trade": 0.5575,
+   "site": 0.4425
+  }
+ },
+ "formula": "score = 0.5575×trade_score + 0.4425×site_score; trade_score = Σ w_i×s_i (상권 6개), site_score = Σ w_j×s_j / Σ w_j (결측 제외 부지 지표); s = 출점 가능 필지 20,000곳 대비 중간순위 백분위(연속), 거리 지표는 100-백분위, 범주·면적은 config 표; percentile(등급) = 영업 중 음식점 자리의 종합 점수 대비 중간순위 백분위, percentile_city = 출점 가능 필지 대비",
+ "reference": "화성시 필지 중 0단계(용도지역·개발제한·농업진흥)를 통과하고 건축 가능한 지목이며 토지특성 정보가 있는 필지에서 무작위 20,000곳(seed 42). 지표 백분위와 종합 점수 백분위의 분모.",
+ "grade_reference": "화성시에서 지금 영업 중인 일반·휴게음식점 자리(인허가 2026-12, 버거 프랜차이즈 제외, 같은 좌표 중복 제거)에서 무작위 최대 5,000곳(seed 42). 등급(A~D)의 분모 — '이미 음식점이 되는 자리' 가운데 몇 등인가. 출점 가능 필지 기준 백분위는 참고로 함께 표시."
+}

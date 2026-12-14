@@ -1,0 +1,13 @@
+# 서비스 실행 (app/)
+fastapi==0.143.0
+uvicorn==0.54.0
+pandas==3.0.6
+numpy==2.1.2
+scipy==1.17.1
+matplotlib==3.11.2
+pyarrow==25.0.1
+weasyprint==70.0      # 보고서 HTML → PDF (시스템 라이브러리 pango 필요)
+# 테스트
+pytest==9.1.1
+httpx==0.28.1
+# 전처리·검증 스크립트(scripts/)에서만: pyproj, pyshp, osmium, openpyxl, scikit-learn, statsmodels, fonttools

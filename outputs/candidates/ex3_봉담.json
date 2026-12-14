@@ -1,0 +1,284 @@
+{
+ "input": "주소 경기 화성시 효행구 봉담읍 와우안길 20 1층 드림디포",
+ "lat": 37.21437646925008,
+ "lon": 126.97903323565951,
+ "gu": "효행구",
+ "dong": "봉담읍",
+ "dong_method": "행정동 경계(2026-10)",
+ "address": "경기도 화성시 효행구 봉담읍 와우안길 20",
+ "location_method": "도로명주소 위치정보요약DB(2026-11) 정확 일치 — 건물 출입구 좌표",
+ "parcel": {
+  "pnu": "4159325025100430003",
+  "address": "경기도 화성시 효행구 봉담읍 와우리 43-3",
+  "jimok": "대",
+  "area_m2": 647.0,
+  "zone1": "제2종일반주거지역",
+  "zone2": "지정되지않음",
+  "landuse": "주상용",
+  "height": "평지",
+  "shape": "사다리형",
+  "road_side": "중로한면",
+  "price_won_m2": 3031000.0,
+  "in_gb": false,
+  "in_industrial": false,
+  "in_agri_promo": false,
+  "in_agri_protect": false,
+  "lat": 37.21442028631807,
+  "lon": 126.97897817556905
+ },
+ "parcel_method": "좌표가 들어 있는 필지",
+ "knockout": {
+  "status": "가능",
+  "dt_possible": false,
+  "checks": [
+   {
+    "item": "용도지역 제2종일반주거지역",
+    "result": "가능",
+    "basis": "국토계획법 시행령 별표 4~14·17, 화성시 도시계획 조례 (제2종 근린생활시설 허용)"
+   },
+   {
+    "item": "대지 면적",
+    "result": "647㎡ (196평)",
+    "basis": "300평 미만 → DT 불가, 인라인형만 검토 (한국맥도날드 공식 임차조건)"
+   },
+   {
+    "item": "도로 접면",
+    "result": "중로한면",
+    "basis": "DT 차량 진출입 가능(소로 이상)"
+   }
+  ]
+ },
+ "indicators": {
+  "pop_3km": {
+   "name": "3km 상권 인구",
+   "part": "trade",
+   "raw": 107915.0,
+   "unit": "명",
+   "score": 89.14,
+   "weight": 0.1841
+  },
+  "pop_1km": {
+   "name": "1km 근접 인구",
+   "part": "trade",
+   "raw": 28323.0,
+   "unit": "명",
+   "score": 94.59,
+   "weight": 0.1784
+  },
+  "emp_1km": {
+   "name": "1km 종사자(직장인)",
+   "part": "trade",
+   "raw": 8455.0,
+   "unit": "명",
+   "score": 93.73,
+   "weight": 0.3137
+  },
+  "pop_growth_3km": {
+   "name": "3km 인구 증가(2019→2024)",
+   "part": "trade",
+   "raw": 11080.0,
+   "unit": "명",
+   "score": 83.03,
+   "weight": 0.1198
+  },
+  "food_retail_500m": {
+   "name": "500m 음식·소매 점포 수",
+   "part": "trade",
+   "raw": 266.0,
+   "unit": "곳",
+   "score": 95.41,
+   "weight": 0.1316
+  },
+  "bus_500m": {
+   "name": "500m 버스정류장 수",
+   "part": "trade",
+   "raw": 24.0,
+   "unit": "곳",
+   "score": 98.59,
+   "weight": 0.0724
+  },
+  "road_side": {
+   "name": "도로 접면",
+   "part": "site",
+   "raw": "중로한면",
+   "unit": "등급",
+   "score": 75.0,
+   "weight": 0.2826
+  },
+  "major_road_m": {
+   "name": "큰길까지 거리",
+   "part": "site",
+   "raw": 105.0,
+   "unit": "m",
+   "score": 77.34,
+   "weight": 0.2639
+  },
+  "lot_area_m2": {
+   "name": "대지 면적",
+   "part": "site",
+   "raw": 647.0,
+   "unit": "㎡",
+   "score": 0.0,
+   "weight": 0.1466
+  },
+  "junction_m": {
+   "name": "큰길 교차로까지 거리",
+   "part": "site",
+   "raw": 247.3,
+   "unit": "m",
+   "score": 95.11,
+   "weight": 0.1231
+  },
+  "shape": {
+   "name": "땅 모양",
+   "part": "site",
+   "raw": "사다리형",
+   "unit": "등급",
+   "score": 70.0,
+   "weight": 0.0988
+  },
+  "slope": {
+   "name": "경사",
+   "part": "site",
+   "raw": "평지",
+   "unit": "등급",
+   "score": 100.0,
+   "weight": 0.0849
+  }
+ },
+ "missing_indicators": [],
+ "trade_score": 92.33,
+ "site_score": 68.73,
+ "score": 81.89,
+ "percentile": 76.9,
+ "percentile_city": 97.8,
+ "percentile_basis": "영업 중 음식점 자리 5,000곳",
+ "level": "B",
+ "opinion": "조건부 추천 (현장 확인 후)",
+ "store_form": "인라인형만 검토 (DT 조건 미달, 근거리 수요·집객은 상위권)",
+ "notes": [
+  "대지 300평 미만 또는 세로·맹지라 DT 불가 → 근거리 수요가 높아 인라인(건물 1층 80평 이상)형으로 검토",
+  "자기잠식 경고: 예상 고객의 26%가 기존 맥도날드 1km 핵심 상권 안 — 기존 매장 35곳 중 90%보다 많이 겹침(기준 21%) → 최고 등급을 '조건부'로 제한"
+ ],
+ "strengths": [
+  "500m 버스정류장 수 24곳 (지표 점수 99/100)",
+  "500m 음식·소매 점포 수 266곳 (지표 점수 95/100)",
+  "경사 평지 (지표 점수 100/100)",
+  "큰길 교차로까지 거리 247m (지표 점수 95/100)"
+ ],
+ "weaknesses": [
+  "대지 면적 647㎡ (지표 점수 0/100)"
+ ],
+ "context": {
+  "nearest_mcdonalds": [
+   {
+    "name": "화성봉담DT점",
+    "distance_m": 1172,
+    "is_dt": true
+   },
+   {
+    "name": "수원세류DT점",
+    "distance_m": 4769,
+    "is_dt": true
+   },
+   {
+    "name": "화성병점DT점",
+    "distance_m": 5247,
+    "is_dt": true
+   }
+  ],
+  "mcd_within_3km": 1,
+  "competitors": {
+   "1km": {
+    "버거킹": 1,
+    "맘스터치": 1
+   },
+   "3km": {
+    "기타 버거": 3,
+    "롯데리아": 2,
+    "맘스터치": 2,
+    "버거킹": 2,
+    "노브랜드버거": 2,
+    "프랭크버거": 1
+   }
+  },
+  "traffic_nearest": {
+   "name": "와우사거리",
+   "distance_m": 711,
+   "vol_day": 18688,
+   "period": "2026-01-01~2026-07-31",
+   "days": 212
+  },
+  "households_1km": 11207,
+  "dong": {
+   "gu": "효행구",
+   "name": "봉담읍",
+   "age_10_39_share": 0.3802,
+   "pop": 113109,
+   "as_of": "2026-11-30",
+   "flow": {
+    "per_hour_10_21": 31890,
+    "per_km2": 741,
+    "rank_density": 15,
+    "of": 29,
+    "as_of": "2026-08"
+   }
+  },
+  "cannibal": {
+   "overlap": 0.2601857600816777,
+   "captured_pop": 28456.977310416125,
+   "caution": 0.1,
+   "warning": 0.213,
+   "calib_n": 35,
+   "existing_here": []
+  }
+ },
+ "analogs": [
+  {
+   "name": "평택서정DT점",
+   "sgg": "평택시",
+   "is_dt": true,
+   "similarity_dist": 7.8,
+   "trade_score": 94.4
+  },
+  {
+   "name": "오산DT점",
+   "sgg": "오산시",
+   "is_dt": true,
+   "similarity_dist": 9.3,
+   "trade_score": 95.5
+  },
+  {
+   "name": "평택GS점",
+   "sgg": "평택시",
+   "is_dt": false,
+   "similarity_dist": 9.3,
+   "trade_score": 93.0
+  }
+ ],
+ "weights": {
+  "trade": {
+   "pop_3km": 0.1841,
+   "pop_1km": 0.1784,
+   "emp_1km": 0.3137,
+   "pop_growth_3km": 0.1198,
+   "food_retail_500m": 0.1316,
+   "bus_500m": 0.0724
+  },
+  "site": {
+   "road_side": 0.2826,
+   "major_road_m": 0.2639,
+   "lot_area_m2": 0.1466,
+   "junction_m": 0.1231,
+   "shape": 0.0988,
+   "slope": 0.0849
+  },
+  "top": {
+   "trade": 0.5575,
+   "site": 0.4425
+  }
+ },
+ "formula": "score = 0.5575×trade_score + 0.4425×site_score; trade_score = Σ w_i×s_i (상권 6개), site_score = Σ w_j×s_j / Σ w_j (결측 제외 부지 지표); s = 출점 가능 필지 20,000곳 대비 중간순위 백분위(연속), 거리 지표는 100-백분위, 범주·면적은 config 표; percentile(등급) = 영업 중 음식점 자리의 종합 점수 대비 중간순위 백분위, percentile_city = 출점 가능 필지 대비",
+ "reference": "화성시 필지 중 0단계(용도지역·개발제한·농업진흥)를 통과하고 건축 가능한 지목이며 토지특성 정보가 있는 필지에서 무작위 20,000곳(seed 42). 지표 백분위와 종합 점수 백분위의 분모.",
+ "grade_reference": "화성시에서 지금 영업 중인 일반·휴게음식점 자리(인허가 2026-12, 버거 프랜차이즈 제외, 같은 좌표 중복 제거)에서 무작위 최대 5,000곳(seed 42). 등급(A~D)의 분모 — '이미 음식점이 되는 자리' 가운데 몇 등인가. 출점 가능 필지 기준 백분위는 참고로 함께 표시."
+}

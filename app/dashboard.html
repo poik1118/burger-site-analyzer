@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>맥도날드 화성시 입지 분석 콘솔</title>
+<link rel="stylesheet" href="static/leaflet/leaflet.css">
+<link rel="stylesheet" href="static/fonts/fonts.css">
+<style>
+  :root { --bg:#f4f3ef; --card:#ffffff; --raised:#f3f2ee; --line:rgba(27,26,24,.11); --line2:rgba(27,26,24,.06);
+          --ink:#1b1a18; --ink2:#55514b; --mute:#6f6a62; --accent:#c8102e; --accent-dark:#a50e25;
+          --A:#2f7a4d; --B:#3a6aa3; --C:#a06c12; --D:#ab4239; --X:#6b6760; --ease:cubic-bezier(.22,1,.36,1); }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif; color:var(--ink); background:var(--bg);
+         font-size:14px; line-height:1.6; word-break:keep-all; overflow-wrap:anywhere; font-variant-numeric:tabular-nums; }
+  button, input { font-family:inherit; }
+  header { background:var(--card); border-bottom:1px solid var(--line); padding:0 24px; height:56px; display:flex; align-items:center; gap:16px; }
+  header h1 { margin:0; font-size:16px; font-weight:700; display:flex; align-items:center; gap:8px; white-space:nowrap; }
+  header h1 .mark { width:12px; height:12px; border-radius:3px; background:var(--accent); }
+  header .sub { font-size:12px; color:var(--mute); flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  header nav { display:flex; gap:16px; } header nav a { color:var(--ink2); font-size:13px; text-decoration:none; } header nav a:hover { color:var(--ink); }
+  body.embed header { display:none; }
+  main { max-width:1440px; margin:0 auto; padding:24px; display:grid; grid-template-columns: 400px 1fr; gap:24px; }
+  @media (max-width: 980px) { main { grid-template-columns: 1fr; padding:16px; } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px; }
+  .card h2 { font-size:14px; font-weight:700; margin:0 0 12px; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .card h2 .muted { font-weight:400; }
+  .row { display:flex; gap:8px; }
+  input[type=text] { flex:1; height:40px; padding:0 12px; border:1px solid var(--line); border-radius:8px; font-size:14px; color:var(--ink); background:#fff; }
+  input[type=text]:focus { outline:2px solid rgba(27,26,24,.18); border-color:var(--ink2); }
+  button { height:40px; padding:0 16px; border:1px solid var(--accent); border-radius:8px; background:var(--accent); color:#fff; font-weight:500; cursor:pointer; font-size:14px;
+           transition: background-color .15s var(--ease), border-color .15s var(--ease); }
+  button:hover { background:var(--accent-dark); border-color:var(--accent-dark); }
+  button:active { transform:scale(.98); }
+  button:focus-visible, .chip:focus-visible, tr.clickable:focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
+  form button, .row button { flex:none; white-space:nowrap; }
+  th { white-space:nowrap; }
+  button.ghost { background:#fff; color:var(--ink); border-color:var(--line); font-weight:400; }
+  button.ghost:hover { background:var(--raised); }
+  button.small { height:28px; padding:0 10px; font-size:12px; }
+  button:disabled { opacity:.5; cursor:wait; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .chip { font-size:12px; height:28px; padding:0 10px; display:inline-flex; align-items:center; border-radius:6px; background:var(--raised); color:var(--ink2); cursor:pointer;
+          border:1px solid transparent; transition: background-color .15s var(--ease); }
+  .chip:hover { background:#e9e7e2; color:var(--ink); }
+  .hint { color:var(--mute); font-size:12px; margin-top:8px; line-height:1.6; }
+  #map { height:320px; border-radius:8px; margin-top:12px; border:1px solid var(--line); }
+  #map.off { display:flex; align-items:center; justify-content:center; color:var(--mute); background:var(--raised); font-size:12px; text-align:center; padding:12px; }
+  .grade { display:inline-grid; place-items:center; width:48px; height:48px; border-radius:12px; color:#fff; font-size:24px; font-weight:500; flex:none; }
+  .verdict { display:grid; grid-template-columns:48px 1fr auto; gap:16px; align-items:center; }
+  .verdict .t1 { font-size:18px; font-weight:700; line-height:1.35; } .verdict .t2 { color:var(--ink2); font-size:12px; margin-top:2px; }
+  .figure { text-align:right; } .figure b { font-size:32px; font-weight:500; line-height:1; } .figure span { color:var(--mute); font-size:13px; }
+  .stats { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:1px; background:var(--line2); border:1px solid var(--line2); border-radius:8px; overflow:hidden; margin:16px 0 4px; }
+  .stat { background:var(--card); padding:12px 16px; } .stat .l { font-size:12px; color:var(--mute); } .stat .v { font-size:16px; font-weight:500; margin-top:2px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { padding:8px; border-bottom:1px solid var(--line2); text-align:left; vertical-align:top; }
+  th { color:var(--mute); font-weight:400; font-size:12px; border-bottom:1px solid var(--line); }
+  td.num, th.num { text-align:right; white-space:nowrap; }
+  .bar { height:6px; background:#ebe9e4; border-radius:3px; overflow:hidden; } .bar > i { display:block; height:100%; background:#8d877d; }
+  .part { color:var(--mute); font-size:12px; display:inline-block; min-width:28px; }
+  .err-tag { color:var(--D); font-weight:500; }
+  ul.tight { margin:4px 0 0; padding-left:16px; } ul.tight li { margin:4px 0; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:16px; } @media (max-width: 700px) { .two { grid-template-columns:1fr; } }
+  .muted { color:var(--mute); } .small { font-size:12px; }
+  .adjust { border-left:2px solid var(--C); padding:4px 12px; margin:8px 0; font-size:13px; color:var(--ink2); }
+  .error { border-left:2px solid var(--D); padding:8px 12px; color:var(--ink); background:var(--raised); border-radius:0 8px 8px 0; }
+  .actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+  .scroll { max-height:320px; overflow:auto; }
+  code { background:var(--raised); padding:1px 4px; border-radius:4px; font-size:12px; font-family:ui-monospace,Menlo,monospace; }
+  .stack > * + * { margin-top:24px; }
+  tr.clickable { cursor:pointer; } tr.clickable:hover { background:var(--raised); }
+  h3 { font-size:13px; font-weight:700; margin:20px 0 8px; }
+  /* 백분위 눈금자 — 보고서·지도 화면과 같은 부품 */
+  .ruler { position:relative; margin:16px 0 0; padding-top:18px; }
+  .r-track { position:relative; height:8px; display:flex; }
+  .r-zone { position:relative; height:8px; background:#ebe9e4; border-right:2px solid #fff; } .r-zone:last-child { border-right:0; }
+  .r-zone.z1 { background:#e3e0da; } .r-zone.z2 { background:#d8d4cd; } .r-zone.z3 { background:#c9c4bb; }
+  .r-zone.on { background:#55514b; } .r-zone.on span { color:var(--ink); font-weight:500; }
+  .r-zone span { position:absolute; top:12px; left:0; right:0; text-align:center; font-size:11px; color:var(--mute); }
+  .r-mark { position:absolute; top:0; width:0; }
+  .r-mark i { position:absolute; left:-1px; top:12px; width:2px; height:14px; background:var(--ink); }
+  .r-mark em { position:absolute; top:0; right:-8px; font-style:normal; font-size:11px; color:var(--ink); white-space:nowrap; }
+  .r-mark.left em { right:auto; left:-8px; }
+  .r-scale { position:relative; height:16px; margin-top:18px; font-size:10.5px; color:#a29d94; }
+  .r-scale span { position:absolute; transform:translateX(-50%); white-space:nowrap; } .r-scale span:last-child { transform:translateX(-100%); }
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="mark" aria-hidden="true"></span>입지 분석 콘솔</h1>
+  <div class="sub">{{TEAM}} · 모델 {{VERSION}} · 화성시 주소나 좌표를 넣으면 화성시 전역 기준 판정을 돌려줍니다</div>
+  <nav><a href="./#map" target="_top">지도 화면</a><a href="manual?format=html" target="_blank">매뉴얼</a><a href="docs" target="_blank">API 문서</a></nav>
+</header>
+
+<main>
+  <section class="stack">
+    <div class="card">
+      <h2>후보지 입력</h2>
+      <form id="f" class="row" autocomplete="off">
+        <input type="text" id="q" placeholder="도로명·지번 주소, 건물 이름, 또는 37.2055, 127.0372">
+        <button id="go" type="submit">분석</button>
+      </form>
+      <div class="chips" id="ex"></div>
+      <div class="hint">지도를 누르면 그 좌표로 바로 분석합니다. 화성시 밖이거나 찾을 수 없는 주소는 이유와 함께 400 오류가 납니다.</div>
+      <div id="map"></div>
+    </div>
+
+    <div class="card">
+      <h2>이번에 분석한 후보지 <button class="ghost small" id="clear" type="button">비우기</button></h2>
+      <div class="scroll"><table id="cmp"><thead><tr><th>후보지</th><th>등급</th><th class="num">점수</th><th class="num">백분위</th><th>형태</th></tr></thead><tbody></tbody></table></div>
+      <div class="hint">이 브라우저에서 분석한 곳만 보입니다. 등급은 모두 같은 기준(화성시에서 영업 중인 음식점 자리 대비 백분위)이라 서로 비교할 수 있습니다.</div>
+    </div>
+
+    <div class="card">
+      <h2>링크로 바로 보고서 받기</h2>
+      <div class="small" style="line-height:1.9">
+        <div>주소: <code id="u1"></code></div>
+        <div>좌표: <code id="u2"></code></div>
+        <div>JSON: 위 주소 뒤에 <code>?format=json</code></div>
+        <div>공식 규격: <code>report/address?q=주소</code> · <code>report/coord?lat=위도&amp;lon=경도</code> · <code>manual</code></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stack">
+    <div class="card" id="result">
+      <h2>분석 결과</h2>
+      <div class="muted">주소를 넣거나 지도를 누르면 여기에 판정이 나옵니다.</div>
+    </div>
+
+    <div class="two">
+      <div class="card">
+        <h2>서버 상태 · 모델 <span class="muted small" id="up"></span></h2>
+        <div id="status" class="small muted">불러오는 중…</div>
+      </div>
+      <div class="card">
+        <h2>검증 요약 <a class="small muted" href="manual?format=html" target="_blank">매뉴얼 5장</a></h2>
+        <div id="valid" class="small muted">불러오는 중…</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>최근 요청 <span class="muted small">모든 사용자 · 10초마다 갱신</span></h2>
+      <div class="scroll"><table id="hist"><thead><tr><th>시각</th><th>경로</th><th>입력</th><th>결과</th><th class="num">점수</th><th class="num">ms</th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </section>
+</main>
+
+<script src="static/leaflet/leaflet.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt = (v, d=0) => v == null ? "—" : Number(v).toLocaleString("ko-KR", {maximumFractionDigits:d, minimumFractionDigits:d});
+const BASE = location.href.split(/[?#]/)[0].replace(/[^/]*$/, "");   // 공개 주소(/아이디/) 아래에서도 맞게
+const EX = ["경기도 화성시 효행구 효행로 269", "화성시 병점동 372-1", "경기도 화성시 만세구 남양읍 남양시장로 30",
+            "향남읍 방축리 297-75", "동탄역 롯데캐슬", "37.2178, 126.7348", "경기도 오산시 경기대로 174"];
+$("#u1").textContent = BASE + "경기도 화성시 효행구 효행로 269";
+$("#u2").textContent = BASE + "37.2055,127.0372";
+EX.forEach(e => { const c = document.createElement("span"); c.className = "chip"; c.textContent = e; c.onclick = () => { $("#q").value = e; analyze(e); }; $("#ex").appendChild(c); });
+
+// ---------- 지도 (인터넷이 되면 OSM 바탕지도, 안 되면 입력창만) ----------
+let map = null, marker = null, circles = [];
+if (window.L) {
+  map = L.map("map").setView([37.20, 126.90], 10);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom: 18, attribution: "© OpenStreetMap"}).addTo(map);
+  map.on("click", e => { const t = `${e.latlng.lat.toFixed(6)}, ${e.latlng.lng.toFixed(6)}`; $("#q").value = t; analyze(t); });
+} else {
+  $("#map").className = "off";
+  $("#map").textContent = "지도 라이브러리를 불러오지 못했습니다(인터넷 없음). 주소나 좌표를 입력해 분석하세요.";
+}
+function showOnMap(r) {
+  if (!map) return;
+  if (marker) map.removeLayer(marker); circles.forEach(c => map.removeLayer(c));
+  marker = L.marker([r.lat, r.lon]).addTo(map).bindPopup(`<b>${esc(r.opinion)}</b><br>${esc(r.address || "")}`);
+  circles = [1000, 3000].map(m => L.circle([r.lat, r.lon], {radius: m, color: "#C8102E", weight: 1, fill: false, dashArray: "4"}).addTo(map));
+  map.setView([r.lat, r.lon], 13);
+}
+
+// ---------- 분석 ----------
+$("#f").onsubmit = e => { e.preventDefault(); const v = $("#q").value.trim(); if (v) analyze(v); };
+async function analyze(q) {
+  $("#go").disabled = true;
+  $("#result").innerHTML = `<h2>분석 결과</h2><div class="muted">분석 중 · ${esc(q)}</div>`;
+  try {
+    const res = await fetch(BASE + "api/analyze?q=" + encodeURIComponent(q));
+    const j = await res.json();
+    if (!res.ok) throw new Error(j.detail || res.statusText);
+    render(j, q); addCompare(j, q); showOnMap(j);
+  } catch (err) {
+    $("#result").innerHTML = `<h2>분석 결과</h2><div class="error"><b>보고서를 만들 수 없습니다 (400)</b><br>${esc(err.message)}</div>`;
+  } finally { $("#go").disabled = false; loadHistory(); }
+}
+
+let GRADES = [{ min_pct: 0, level: "D" }, { min_pct: 40, level: "C" }, { min_pct: 70, level: "B" }, { min_pct: 90, level: "A" }];
+function ruler(pct) {   // 보고서(report.ruler)와 같은 마크업
+  const g = [...GRADES].sort((a, b) => a.min_pct - b.min_pct), edges = g.map(x => x.min_pct).concat(100);
+  const zones = g.map((x, i) => {
+    const on = pct != null && (edges[i] <= pct && pct < edges[i + 1] || (pct === 100 && i === g.length - 1));
+    return `<div class="r-zone z${i}${on ? " on" : ""}" style="width:${edges[i + 1] - edges[i]}%"><span>${x.level}</span></div>`;
+  }).join("");
+  const mark = pct == null ? "" : `<div class="r-mark${pct < 50 ? " left" : ""}" style="left:${pct.toFixed(1)}%"><em>상위 ${(100 - pct).toFixed(1)}%</em><i></i></div>`;
+  const scale = edges.map((c, i) => `<span style="left:${c}%${i === 0 ? ";transform:none" : ""}">${c}</span>`).join("");
+  return `<div class="ruler"><div class="r-track">${zones}</div>${mark}</div><div class="r-scale">${scale}</div>`;
+}
+function render(r, q) {
+  const lv = r.level, col = getComputedStyle(document.documentElement).getPropertyValue("--" + (lv === "-" ? "X" : lv)) || "#555";
+  const pdf = BASE + "report/address?q=" + encodeURIComponent(q);
+  const link = BASE + encodeURIComponent(q);
+  const ind = Object.entries(r.indicators).map(([k, v]) => `<tr>
+      <td><span class="part">${v.part === "trade" ? "상권" : "부지"}</span>${esc(v.name)}</td>
+      <td class="num">${typeof v.raw === "string" ? esc(v.raw) : fmt(v.raw) + esc(v.unit)}</td>
+      <td style="width:28%">${v.score == null ? '<span class="muted">결측</span>' : `<div class="bar"><i style="width:${v.score}%"></i></div>`}</td>
+      <td class="num">${fmt(v.score, 1)}</td><td class="num">${fmt(v.weight, 3)}</td></tr>`).join("");
+  const ko = r.knockout.checks.map(c => `<tr><td>${esc(c.item)}</td><td><b>${esc(c.result)}</b></td><td class="muted">${esc(c.basis)}</td></tr>`).join("");
+  const cx = r.context, comp = o => Object.entries(o).map(([k, v]) => `${esc(k)} ${v}`).join(", ") || "없음";
+  const p = r.parcel;
+  $("#result").innerHTML = `
+    <h2>분석 결과 <span class="muted small">${esc(r.gu)} ${esc(r.dong)}</span></h2>
+    <div class="verdict"><div class="grade" style="background:${col}">${esc(lv)}</div>
+      <div><div class="t1">${esc(r.opinion)}</div><div class="t2">${esc(r.address || "")} · ${r.lat.toFixed(6)}, ${r.lon.toFixed(6)}</div>
+      <div class="t2">${esc(r.location_method)}</div></div>
+      <div class="figure"><span>상위 </span><b>${r.percentile == null ? "–" : fmt(100 - r.percentile, 1)}</b><span>%</span><div class="t2">${r.percentile == null ? "종합 점수 산출 불가" : "영업 중 음식점 자리 대비 · 종합 점수 " + fmt(r.score, 1)}</div></div></div>
+    ${ruler(r.percentile)}
+    <div class="stats">
+      <div class="stat"><div class="l">상권 · 부지</div><div class="v">${fmt(r.trade_score, 1)} · ${fmt(r.site_score, 1)}</div></div>
+      <div class="stat"><div class="l">법규 검사</div><div class="v">${esc(r.knockout.status)}</div></div>
+      <div class="stat"><div class="l">매장 형태</div><div class="v" style="font-size:14px">${esc(r.store_form.split(" (")[0])}</div></div>
+    </div>
+    ${r.notes.map(n => `<div class="adjust">${esc(n)}</div>`).join("")}
+    <div class="actions">
+      <button id="b-view">보고서 보기</button>
+      <button class="ghost" id="b-pdf">PDF 다운로드</button>
+      <button class="ghost" id="b-json">JSON 보기</button>
+      <button class="ghost" id="b-link">보고서 링크 복사</button>
+    </div>
+    <div class="two" style="margin-top:20px">
+      <div><h3 style="margin-top:0">강점</h3><ul class="tight small">${r.strengths.map(s => `<li>${esc(s)}</li>`).join("") || "<li class='muted'>70점 이상 지표 없음</li>"}</ul></div>
+      <div><h3 style="margin-top:0">약점</h3><ul class="tight small">${r.weaknesses.map(s => `<li>${esc(s)}</li>`).join("") || "<li class='muted'>30점 이하 지표 없음</li>"}</ul></div>
+    </div>
+    <h3>세부 지표 <span class="muted small" style="font-weight:400">점수는 화성시 출점 가능 필지 대비, 범주·면적은 규칙표</span></h3>
+    <table><thead><tr><th>지표</th><th class="num">원값</th><th>지표 점수</th><th class="num"></th><th class="num">가중치</th></tr></thead><tbody>${ind}</tbody></table>
+    ${r.missing_indicators.length ? `<div class="hint">결측 지표: ${esc(r.missing_indicators.join(", "))} — 채우지 않고 빼서 계산</div>` : ""}
+    <div class="two" style="margin-top:12px">
+      <div><h3>필지 · 법규 검사</h3>
+        <div class="small">${p ? `${esc(p.address)} · ${esc(p.jimok)} · ${fmt(p.area_m2)}㎡ · ${esc(p.zone1)}` : "필지 정보 없음"}</div>
+        <table style="margin-top:6px"><tbody>${ko}</tbody></table></div>
+      <div><h3>주변 상권</h3><table><tbody>
+        <tr><td>가까운 맥도날드</td><td>${cx.nearest_mcdonalds.map(m => `${esc(m.name)} ${fmt(m.distance_m)}m`).join("<br>")}</td></tr>
+        <tr><td>자기잠식(Huff)</td><td>${fmt(cx.cannibal.overlap * 100, 0)}% 겹침 <span class="muted">(주의 ${fmt(cx.cannibal.caution * 100, 0)}% · 경고 ${fmt(cx.cannibal.warning * 100, 0)}%)</span></td></tr>
+        <tr><td>버거 경쟁점 1km</td><td>${comp(cx.competitors["1km"])}</td></tr>
+        <tr><td>버거 경쟁점 3km</td><td>${comp(cx.competitors["3km"])}</td></tr>
+        <tr><td>1km 세대 수</td><td>${fmt(cx.households_1km)}세대</td></tr>
+        <tr><td>행정동 유동인구</td><td>${cx.dong && cx.dong.flow ? `${esc(cx.dong.name)} 시간당 ${fmt(cx.dong.flow.per_hour_10_21)}명 · 밀도 ${cx.dong.flow.rank_density}/${cx.dong.flow.of}위 <span class="muted">(2026-08, 점수 제외)</span>` : "정보 없음"}</td></tr>
+        <tr><td>측정 교차로 교통량</td><td>${esc(cx.traffic_nearest.name)} (${fmt(cx.traffic_nearest.distance_m)}m) 하루 ${fmt(cx.traffic_nearest.vol_day)}대</td></tr>
+      </tbody></table></div>
+    </div>
+    ${r.analogs.length ? `<div class="hint">상권이 닮은 기존 맥도날드: ${r.analogs.map(a => `${esc(a.name)}(${a.is_dt ? "DT" : "인라인"})`).join(", ")}</div>` : ""}
+    <div class="hint">보고서 링크: <a href="${esc(link)}" target="_blank"><code>${esc(BASE + q)}</code></a></div>`;
+  $("#b-pdf").onclick = e => {   // 같은 출처 링크의 download 속성 → 새 탭 대신 파일로 저장. PDF 는 몇 초 걸려 잠시 다시 누르기를 막음
+    const b = e.target, a = document.createElement("a");
+    a.href = pdf + "&format=pdf"; a.download = "입지보고서_" + (r.address || q).replace(/[\\/:*?"<>|\s]+/g, "_") + ".pdf";
+    document.body.appendChild(a); a.click(); a.remove();
+    b.disabled = true; b.textContent = "PDF 만드는 중…";
+    setTimeout(() => { b.disabled = false; b.textContent = "PDF 다운로드"; }, 5000);
+  };
+  $("#b-view").onclick = () => window.open(pdf + "&format=html", "_blank");
+  $("#b-json").onclick = () => window.open(BASE + "api/analyze?q=" + encodeURIComponent(q), "_blank");
+  $("#b-link").onclick = e => {
+    const done = () => e.target.textContent = "링크 복사됨";
+    (navigator.clipboard ? navigator.clipboard.writeText(link) : Promise.reject()).then(done, () => { e.target.textContent = "아래 링크를 복사하세요"; });
+  };
+}
+
+// ---------- 비교표 (이 브라우저에만 저장) ----------
+let cmp = [];
+try { cmp = JSON.parse(localStorage.getItem("pr4_cmp") || "[]"); } catch (e) { cmp = []; }
+function addCompare(r, q) {
+  cmp = cmp.filter(c => c.q !== q);
+  cmp.unshift({q, name: r.address || q, level: r.level, score: r.score, top: r.percentile == null ? null : 100 - r.percentile, form: r.store_form});
+  cmp = cmp.slice(0, 30);
+  try { localStorage.setItem("pr4_cmp", JSON.stringify(cmp)); } catch (e) {}
+  drawCompare();
+}
+function drawCompare() {
+  const rows = [...cmp].sort((a, b) => (b.score ?? -1) - (a.score ?? -1));
+  $("#cmp tbody").innerHTML = rows.map(c => `<tr class="clickable" data-q="${esc(c.q)}"><td>${esc(c.name)}</td><td><b>${esc(c.level)}</b></td>
+      <td class="num">${fmt(c.score, 1)}</td><td class="num">${c.top == null ? "—" : fmt(c.top, 1)}</td><td class="small">${esc((c.form || "").split(" (")[0])}</td></tr>`).join("")
+      || `<tr><td colspan="5" class="muted">아직 없음</td></tr>`;
+  document.querySelectorAll("#cmp tr.clickable").forEach(tr => tr.onclick = () => { $("#q").value = tr.dataset.q; analyze(tr.dataset.q); });
+}
+$("#clear").onclick = () => { cmp = []; try { localStorage.removeItem("pr4_cmp"); } catch (e) {} drawCompare(); };
+drawCompare();
+
+// ---------- 서버 상태·검증·요청 기록 ----------
+async function loadStatus() {
+  try {
+    const s = await (await fetch(BASE + "api/status")).json();
+    $("#up").textContent = `가동 ${fmt(s.uptime_min, 1)}분`;
+    if (s.grades) GRADES = s.grades;
+    const req = s.requests || {};
+    $("#status").innerHTML = `<table><tbody>
+      <tr><td>팀</td><td>${esc(s.team)}</td></tr>
+      <tr><td>모델 버전</td><td>${esc(s.version)}</td></tr>
+      <tr><td>요청 수</td><td>성공 ${req.ok || 0} · 오류(400) ${req.error || 0}</td></tr>
+      <tr><td>필지 / 주소 / 장소 이름</td><td>${fmt(s.parcels)} / ${fmt(s.juso)} / ${fmt(s.places)}</td></tr>
+      <tr><td>지표 점수 기준</td><td>출점 가능 필지 ${fmt(s.reference_n)}곳</td></tr>
+      <tr><td>등급 기준</td><td>영업 중 음식점 자리 ${fmt(s.grade_reference_n)}곳</td></tr>
+      <tr><td>AHP 일관성비율</td><td>상권 ${s.ahp_cr.trade} · 부지 ${s.ahp_cr.site} (기준 0.1 미만)</td></tr>
+      <tr><td>상권 : 부지</td><td>${s.weights.top.trade} : ${s.weights.top.site}</td></tr></tbody></table>`;
+    const v = s.validation;
+    $("#valid").innerHTML = !v ? "검증 결과 없음" : `<table><tbody>
+      <tr><td>화성 맥도날드 vs 무작위 필지</td><td class="num">AUROC ${v.v1_mcd_auc}</td></tr>
+      <tr><td>버거 프랜차이즈 vs 무작위 필지</td><td class="num">${v.v1_franchise_auc}</td></tr>
+      <tr><td>버거 프랜차이즈 vs 영업 음식점 자리</td><td class="num">${v.v1b_franchise_auc}</td></tr>
+      <tr><td>경기 남부 맥도날드 (상권)</td><td class="num">${v.v2_auc}</td></tr>
+      <tr><td>음식점 3년 생존 (한계)</td><td class="num">${v.v3_auc}</td></tr>
+      <tr><td>가중치 ±20% 순위 상관(최소)</td><td class="num">${v.v5_spearman_min}</td></tr>
+      <tr><td>화성 맥도날드 평균 백분위</td><td class="num">${v.mcd_mean_pct}</td></tr></tbody></table>`;
+  } catch (e) { $("#status").textContent = "상태를 불러오지 못했습니다."; }
+}
+async function loadHistory() {
+  try {
+    const h = await (await fetch(BASE + "api/history?n=60")).json();
+    $("#hist tbody").innerHTML = h.map(r => `<tr><td class="small">${esc(r.time)}</td><td class="small">${esc(r.route)}</td>
+      <td class="small">${esc(r.input)}</td>
+      <td class="small">${r.error ? `<span class="err-tag">400</span> ${esc(r.error.slice(0, 50))}` : `<b>${esc(r.level)}</b> ${esc(r.opinion)}`}</td>
+      <td class="num">${fmt(r.score, 1)}</td><td class="num small">${fmt(r.ms)}</td></tr>`).join("") || `<tr><td colspan="6" class="muted">아직 요청 없음</td></tr>`;
+  } catch (e) {}
+}
+loadStatus(); loadHistory();
+if (location.hash.startsWith("#q=")) { const v = decodeURIComponent(location.hash.slice(3)); $("#q").value = v; analyze(v); }   // 대시보드#q=주소 로 공유
+setInterval(() => { loadHistory(); loadStatus(); }, 10000);
+</script>
+</body>
+</html>
